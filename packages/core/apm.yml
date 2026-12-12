@@ -1,0 +1,4 @@
+name: core
+# APM requires a version field. A package's version lives only in its tags
+# and changelog (see "Releasing a package" in AGENTS.md), so this stays 0.0.0.
+version: 0.0.0

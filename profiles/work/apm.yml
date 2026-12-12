@@ -1,0 +1,8 @@
+name: work
+# APM requires a version field. Profiles are not released, so this stays
+# 0.0.0 (see "Releasing a package" in AGENTS.md).
+version: 0.0.0
+targets: [claude, codex, copilot, opencode, pi]
+dependencies:
+  apm:
+    - scottjamesrogers/almanac/packages/core#1.0.x
