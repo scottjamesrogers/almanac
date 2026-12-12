@@ -1,0 +1,6 @@
+name: almanac
+version: 0.0.0
+targets: [claude, codex, copilot, opencode, pi]
+dependencies:
+  apm:
+    - scottjamesrogers/almanac/packages/engineering#d56862f0031b233fd7a55ebf0f9cfcc42146bb07
