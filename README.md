@@ -14,4 +14,4 @@ Adapted from [mattpocock/skills](https://github.com/mattpocock/skills); see [`PR
 
 ## Licence
 
-MIT; see [`LICENSE`](LICENSE). Third-party licences are in each package's `LICENSES/` folder.
+MIT; see [`LICENSE`](LICENSE). Each skill taken from upstream carries its upstream licence in its own folder.
