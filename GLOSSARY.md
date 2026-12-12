@@ -17,9 +17,13 @@ A published version of one **Package**, named by its tag and never moved.
 _Avoid_: Version (when meaning the published artefact), build
 
 **Profile**:
-A reference set of **Packages** to install for every **Harness**, kept at `profiles/<name>/apm.yml`. A machine is rebuilt from a copy of the profile that suits it; no profile records the state of a machine.
+A reference set of **Packages** to install for every **Harness**, kept at `profiles/<name>/apm.yml`. A machine is provisioned from a copy of the profile that suits it; no profile records the state of a machine.
 _Avoid_: Machine config, environment
+
+**Provision**:
+To install a machine's user-level context for every **Harness** from a copy of a **Profile**.
+_Avoid_: Rebuild, bootstrap, set up
 
 **Always-on instruction**:
 Guidance every **Harness** loads in every session, as opposed to a skill, which loads only when relevant.
-_Avoid_: Rule, global prompt
+_Avoid_: Rule, global prompt, global context

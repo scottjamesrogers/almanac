@@ -18,7 +18,9 @@ Each package is versioned on its own with semver, judged by the effect on the pe
 - **Minor:** a skill or instruction is added, or one gains behaviour without losing any.
 - **Patch:** wording that leaves behaviour the same.
 
+A package's version lives only in its tags and its changelog. Where APM requires a `version` field, write `0.0.0`.
+
 1. In the PR that changes a package, add the entry to `packages/<name>/CHANGELOG.md` under the new version's heading.
 2. For a minor or major, move every profile that uses the package to the new `<major>.<minor>.x` in the same PR.
 3. When the PR merges to `main`, release from the merge commit: `gh release create <name>-v<version> --target <merge commit>`, with that version's changelog section as the notes. Never use bare `v<version>` tags, and never move a published tag.
-4. Then catch this repository's own install up: move its pin in `apm.yml` for a minor or major, run `apm update`, and commit the lockfile and installed copies.
+4. If this repository installs the package, catch its own install up: move its pin in `apm.yml` for a minor or major, run `apm update`, and commit the lockfile and installed copies.
