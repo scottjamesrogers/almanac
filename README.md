@@ -55,7 +55,7 @@ HOME="$T" apm compile -g
 | Codex | `CODEX_HOME="$T/.codex"` | Copy `~/.codex/auth.json` into it |
 | Copilot CLI | `COPILOT_HOME="$T/.copilot"` | `GH_TOKEN="$(gh auth token)"` |
 | Pi | `PI_CODING_AGENT_DIR="$T/.pi/agent"` | Copy `~/.pi/agent/auth.json` into it |
-| OpenCode | `XDG_CONFIG_HOME="$T/.config"` | Unchanged; it lives under `XDG_DATA_HOME` |
+| OpenCode | `XDG_CONFIG_HOME="$T/.config"`, and `opencode run --standalone`: without it, the background service keeps the real config | Unchanged; it lives under `XDG_DATA_HOME` |
 
 Delete `$T` when you are done, copied sign-ins included.
 
