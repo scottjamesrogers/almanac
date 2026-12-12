@@ -33,10 +33,10 @@ apm compile -g
 
 Run the same commands to keep a machine current. They pick up new patches, and a pin that a minor or major release has moved in the profile.
 
-Before you start:
+Before you start, check the machine's unmanaged context: user-level skills and instruction files that no profile installs. Provisioning leaves it alone, except in two cases:
 
-- `apm compile -g` never overwrites a root instruction file you wrote yourself (`~/.codex/AGENTS.md`, `~/.pi/agent/AGENTS.md`, `~/.config/opencode/AGENTS.md`), symlink or not. That harness then gets no always-on instructions from APM. Move or remove those files first. Claude Code and Copilot CLI get theirs through `~/.claude/rules/` and `~/.copilot/instructions/`, so a hand-written `~/.claude/CLAUDE.md` stays and does not block them.
-- Skills you wrote yourself are left alone, unless one has the same name as a package skill: then the whole install fails and nothing changes.
+- `apm compile -g` never overwrites an unmanaged root instruction file (`~/.codex/AGENTS.md`, `~/.pi/agent/AGENTS.md`, `~/.config/opencode/AGENTS.md`), symlink or not. That harness then gets no always-on instructions from APM. Move or remove those files first. Claude Code and Copilot CLI get theirs through `~/.claude/rules/` and `~/.copilot/instructions/`, so an unmanaged `~/.claude/CLAUDE.md` stays and does not block them.
+- An unmanaged skill with the same name as a package skill makes the whole install fail, and nothing changes. Other unmanaged skills are left alone.
 
 ### Try a profile without touching your home
 
