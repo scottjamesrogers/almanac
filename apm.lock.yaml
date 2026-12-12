@@ -8,11 +8,11 @@ manifest_targets:
 - pi
 dependencies:
 - repo_url: scottjamesrogers/almanac
-  name: almanac
+  name: engineering
   host: github.com
-  resolved_commit: d56862f0031b233fd7a55ebf0f9cfcc42146bb07
-  resolved_ref: d56862f0031b233fd7a55ebf0f9cfcc42146bb07
-  version: unknown
+  resolved_commit: ce08d853afcf1079686d907271bd3c019dd6f63f
+  resolved_ref: engineering-v1.0.0
+  version: 1.0.0
   virtual_path: packages/engineering
   is_virtual: true
   package_type: skill_bundle
@@ -68,7 +68,10 @@ dependencies:
     .claude/skills/grilling/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .claude/skills/grilling/SKILL.md: sha256:8fc78f781a21648cb82f9975402e764411cb6e4fb4dccbc441dc660d87a4b568
     .claude/skills/grilling/agents/openai.yaml: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
-  content_hash: sha256:f0598e32b199d919407c212a3f4f2ffd46e00dbd58511590bd05ca6d962f516f
+  content_hash: sha256:ac3e85f70247c4bfc7a94489764520f8ac7ad48675f6aee39b320519edaf1099
+  constraint: 1.0.x
+  resolved_tag: engineering-v1.0.0
+  resolved_at: '2026-12-12T20:24:54+00:00'
   carried_licenses:
   - path: LICENSE
     source: LICENSE
