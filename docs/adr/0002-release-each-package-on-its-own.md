@@ -1,0 +1,3 @@
+# Release each package on its own, pinned to a minor version
+
+Each package under `packages/` is released separately as `<package>-v<semver>`, with semver judged by its effect on the person using it, and consumers pin a major and minor version (`1.2.x`) so wording-only patches arrive without moving a pin. A repository-wide version was rejected because every change would bump every package; exact pins were rejected because they make patch releases pointless. When resolving a range APM weighs every tag pattern at once, so this repository never uses repository-wide `v<semver>` tags, which would compete with package tags.

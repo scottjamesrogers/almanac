@@ -12,8 +12,12 @@ _Avoid_: Agent, client, runtime
 A folder under `packages/` that installs as one unit of agent context: skills, always-on instructions, or both.
 _Avoid_: Bundle, module
 
+**Release**:
+A published version of one **Package**, named by its tag and never moved.
+_Avoid_: Version (when meaning the published artefact), build
+
 **Profile**:
-The manifest of **Packages** one machine installs for every **Harness**, kept at `profiles/<machine>/apm.yml`.
+A reference set of **Packages** to install for every **Harness**, kept at `profiles/<name>/apm.yml`. A machine is rebuilt from a copy of the profile that suits it; no profile records the state of a machine.
 _Avoid_: Machine config, environment
 
 **Always-on instruction**:
