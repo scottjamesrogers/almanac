@@ -27,3 +27,7 @@ _Avoid_: Rebuild, bootstrap, set up
 **Always-on instruction**:
 Guidance every **Harness** loads in every session, as opposed to a skill, which loads only when relevant.
 _Avoid_: Rule, global prompt, global context
+
+**Unmanaged context**:
+User-level context on a machine that no **Profile** installs, such as a skill or instruction file written by hand. Provisioning leaves it alone unless it blocks or clashes with a **Package**.
+_Avoid_: Hand-written, local, custom context
