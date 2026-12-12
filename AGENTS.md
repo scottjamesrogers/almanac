@@ -9,3 +9,16 @@ The versioned record of the context an AI working environment runs with — inst
 - Write always-on instructions without `applyTo`, so they reach every harness.
 - Edit skills only under `packages/`; `.claude/skills/` and `.agents/skills/` are installed copies, refreshed by `apm install`.
 - This repository is public. Never add work content or private personal details.
+
+## Releasing a package
+
+Each package is versioned on its own with semver, judged by the effect on the person using it (ADR 0002):
+
+- **Major:** a skill or instruction is removed or renamed, stops being invoked as it was, or changes what it writes or where.
+- **Minor:** a skill or instruction is added, or one gains behaviour without losing any.
+- **Patch:** wording that leaves behaviour the same.
+
+1. In the PR that changes a package, add the entry to `packages/<name>/CHANGELOG.md` under the new version's heading.
+2. For a minor or major, move every profile that uses the package to the new `<major>.<minor>.x` in the same PR.
+3. When the PR merges to `main`, release from the merge commit: `gh release create <name>-v<version> --target <merge commit>`, with that version's changelog section as the notes. Never use bare `v<version>` tags, and never move a published tag.
+4. Then catch this repository's own install up: move its pin in `apm.yml` for a minor or major, run `apm update`, and commit the lockfile and installed copies.
