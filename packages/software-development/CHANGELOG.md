@@ -10,7 +10,7 @@
   - Skills load other skills by name, not through a harness's skill tool or a slash command.
   - Skills that use the issue tracker load `issue-tracker` in place of `setup-matt-pocock-skills`, and name the project's issue tracker, not a provider.
   - `code-review`, `codebase-design` and `improve-codebase-architecture` do the work themselves when the harness has no sub-agents, and say so.
-  - `triage` and `improve-codebase-architecture` record glossary terms and ADRs in the issue, not in repository files; `to-spec` carries them into the spec, `triage` moves a rejected issue's ADR to a follow-up issue, and `implement` writes them to the repository with the change.
+  - `triage` and `improve-codebase-architecture` record glossary terms and ADRs in the issue, not in repository files; `to-spec` carries them into the spec, every agent brief asks for them, and `implement` writes them to the repository with the change. Entries on an item that won't be implemented, such as a rejected architecture candidate's ADR or an issue or PR `triage` closes as `wontfix`, go to a follow-up issue that carries only them.
   - `triage` records a rejected request in the comment that closes it and finds earlier ones on the issue tracker, not in repository files.
   - `to-tickets` publishes only to the project's issue tracker, not to local files.
 

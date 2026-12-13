@@ -38,7 +38,7 @@ Five **state** roles:
 
 For a PR, the same states read against the attached code: `ready-for-agent` means a brief is attached and an agent should take the next step on the diff; `ready-for-human` means it's ready for a human to merge.
 
-Every triaged issue should carry exactly one category role and one state role. If state roles conflict, flag it and ask the maintainer before doing anything else.
+Every triaged issue should carry exactly one category role and one state role. The one exception is a follow-up that carries only glossary terms and ADRs (step 5), which has no category role. If state roles conflict, flag it and ask the maintainer before doing anything else.
 
 These are canonical role names. The actual label strings used in the issue tracker may differ. Load the `issue-tracker` skill for the mapping.
 
@@ -73,13 +73,13 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 
 3. **Verify the claim.** Before any grilling, check that the claim holds up. For a bug, reproduce it from the reporter's steps. For a PR, confirm the diff does what it claims: check it out, run the relevant tests or commands. Report what happened: confirmed (with code path), failed, or insufficient detail (a strong `needs-info` signal). A confirmed verification makes a much stronger agent brief.
 
-4. **Grill (if needed).** If the request needs fleshing out, load the `grilling` and `domain-modeling` skills and grill it into shape a round of questions at a time, sharpening domain terms as decisions land. Record in the issue, not in repository files: wherever `domain-modeling` says to update `GLOSSARY.md` or create an ADR, add the entry to the issue body (for a PR, its description) in the same format as soon as it settles. The entries are written to the repository when the issue is implemented; for a PR, the agent brief's acceptance criteria include writing them.
+4. **Grill (if needed).** If the request needs fleshing out, load the `grilling` and `domain-modeling` skills and grill it into shape a round of questions at a time, sharpening domain terms as decisions land. Record in the issue, not in repository files: wherever `domain-modeling` says to update `GLOSSARY.md` or create an ADR, add the entry to the issue body (for a PR, its description) in the same format as soon as it settles. The entries are written to the repository when the issue or PR is implemented, and the agent brief's acceptance criteria include writing them.
 
 5. **Apply the outcome:**
    - `ready-for-agent`: post an agent brief comment ([AGENT-BRIEF.md](AGENT-BRIEF.md)).
    - `ready-for-human`: same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing).
    - `needs-info`: post triage notes (template below).
-   - For `wontfix`, close the issue, with the comment depending on *why*. If the issue records an ADR, first ask to open a follow-up issue that carries just the ADR, labelled `ready-for-agent`, and link it from the closing comment; implementing it writes the ADR.
+   - For `wontfix`, close the issue, with the comment depending on *why*. If the issue or PR records glossary terms or ADRs, first list them and ask which still hold and whether to open a follow-up issue that carries just those: labelled `ready-for-agent` with no category role, and an agent brief whose acceptance criteria are writing each entry. Link it from the closing comment; implementing it writes the entries.
      - **Already implemented**: the change already exists in the codebase. Point to where it lives; do **not** record it as out of scope (that record is for *rejected* requests, not built ones).
      - **Rejected (bug)**: give a polite explanation, then close.
      - **Rejected (enhancement)**: post an `Out of scope:` closing comment, then close ([OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)).
