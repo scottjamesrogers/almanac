@@ -3,4 +3,4 @@ version: 0.0.0
 targets: [claude, codex, copilot, opencode, pi]
 dependencies:
   apm:
-    - scottjamesrogers/almanac/packages/engineering#1.0.x
+    - scottjamesrogers/almanac/packages/software-development#2.0.x

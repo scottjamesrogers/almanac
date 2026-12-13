@@ -1,0 +1,3 @@
+interface:
+  display_name: "Issue Tracker"
+  short_description: "Find the project's tracker and its triage labels"
