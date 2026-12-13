@@ -58,6 +58,14 @@ Skills that pass work to another agent. Intended for user level, as both profile
 
 Adapted from [mattpocock/skills](https://github.com/mattpocock/skills); see [`PROVENANCE.md`](packages/delegation/PROVENANCE.md). Changes: [`CHANGELOG.md`](packages/delegation/CHANGELOG.md).
 
+### scoping
+
+Skills that decide how much to build before building it. Intended for user level, as both profiles install it.
+
+- `proportionate-engineering` — size work to its audience, lifespan and stakes, within the project's or organisation's own standards, and choose what form a capability takes.
+
+almanac's own, adapted from the earlier skills home; see [`PROVENANCE.md`](packages/scoping/PROVENANCE.md). Changes: [`CHANGELOG.md`](packages/scoping/CHANGELOG.md).
+
 A package contains every skill its skills load, and no package depends on another; see [ADR 0004](docs/adr/0004-keep-each-package-self-contained.md).
 
 ## Provision a machine
@@ -122,7 +130,7 @@ A project that keeps its own copies of shared skills, under `.agents/skills/`, `
    - Anything else: drop it.
 3. Remove the copy. An unmanaged skill with the same name as a package skill makes the whole install fail, and nothing changes.
 
-Then add the package to the project's `apm.yml`, whole or as a subset of its skills, run `apm install`, and commit `apm.yml` and `apm.lock.yaml`:
+A package the machine's profile installs at user level, such as `steering`, `delegation` or `scoping`, stops there: the project relies on the user-level install and doesn't add the package, since the same skill at both levels leaves harnesses to pick a copy. For any other package, add it to the project's `apm.yml`, whole or as a subset of its skills, run `apm install`, and commit `apm.yml` and `apm.lock.yaml`:
 
 ```yaml
 dependencies:
