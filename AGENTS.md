@@ -6,7 +6,7 @@ The versioned record of the context an AI working environment runs with — inst
 
 - Decide before building: align in an issue using the `grill-with-docs` skill, and write ADRs and glossary terms to the repo only when that issue is implemented.
 - Skills taken from upstream stay as close to upstream as possible. Record every edit and the pinned commit in the package's `PROVENANCE.md`.
-- Write always-on instructions without `applyTo`, so they reach every harness.
+- Admit an always-on instruction only if it passes the test in ADR 0003. Write it without `applyTo`, and mark a user-level one as a floor or default in its heading.
 - Edit skills only under `packages/`; `.claude/skills/` and `.agents/skills/` are installed copies, refreshed by `apm install`.
 - This repository is public. Never add work content or private personal details.
 
