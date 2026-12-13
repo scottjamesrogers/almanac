@@ -104,40 +104,6 @@ and append "..." to indicate truncation.
 - Multi-line description support
 ```
 
-### Good agent brief (enhancement)
-
-```markdown
-## Agent Brief
-
-**Category:** enhancement
-**Summary:** Add a `--dry-run` flag to the install command
-
-**Current behavior:**
-The install command writes skills into the project as soon as it runs. There
-is no way to see which files it would add, change or remove without changing
-the working tree.
-
-**Desired behavior:**
-With `--dry-run`, the install command reports every file it would add, change
-or remove, and exits without writing anything. Without the flag, behavior is
-unchanged.
-
-**Key interfaces:**
-- The install command's options gain a boolean `--dry-run` flag
-- The step that writes files takes the planned changes and either applies
-  them or reports them, so the report and a real install never disagree
-
-**Acceptance criteria:**
-- [ ] `install --dry-run` lists each file it would add, change or remove
-- [ ] `install --dry-run` leaves the working tree and the lockfile untouched
-- [ ] `install` without the flag behaves exactly as before
-- [ ] `install --dry-run` exits with the code a real install would return
-
-**Out of scope:**
-- A machine-readable report format
-- Dry-run support for other commands
-```
-
 ### Good agent brief (PR)
 
 For a PR, "Current behavior" describes the state of the diff, and the brief asks the agent to finish or fix it rather than build from scratch.

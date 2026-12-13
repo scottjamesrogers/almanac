@@ -4,7 +4,7 @@
 
 - Rename the package from `engineering` to `software-development`. Install it from `packages/software-development`; `engineering` 1.0.0 stays installable from its tag.
 - Add `code-review`, `codebase-design`, `diagnosing-bugs`, `implement`, `improve-codebase-architecture`, `pr`, `tdd`, `to-spec`, `to-tickets` and `triage`, adapted from mattpocock/skills.
-- Add `issue-tracker`: which issue tracker a project uses, its triage labels and where each record goes, for any tracker. Skills that use the tracker load it in place of upstream's setup skill.
+- Add `issue-tracker`: which issue tracker a project uses, its triage labels and whether pull requests are triaged, for any tracker. Skills that use the tracker load it in place of upstream's setup skill.
 - `grill-with-docs` records in an issue on the project's issue tracker, not on the repository's remote.
 - Unlike upstream, the new skills differ in four ways:
   - `code-review`, `codebase-design` and `improve-codebase-architecture` do the work directly when the harness has no sub-agents.
