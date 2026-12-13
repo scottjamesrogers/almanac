@@ -23,7 +23,7 @@ Skills use five triage roles. Each role's label has the role's name, unless the 
 | `ready-for-human` | Needs a human to implement |
 | `wontfix` | Will not be actioned |
 
-An issue is ready when it carries `ready-for-agent` or `ready-for-human`. If the tracker lacks a label a skill needs, ask the user before creating it.
+An issue is ready when it carries `ready-for-agent` or `ready-for-human`. A new spec or ticket starts as `needs-triage`: publishing it doesn't make it ready, and only triage or the user does. If the tracker lacks a label a skill needs, ask the user before creating it.
 
 ## Where records go
 
