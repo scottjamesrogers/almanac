@@ -79,7 +79,7 @@ Show counts and a one-line summary per item. Let the maintainer pick.
    - `ready-for-agent`: post an agent brief comment ([AGENT-BRIEF.md](AGENT-BRIEF.md)).
    - `ready-for-human`: same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing).
    - `needs-info`: post triage notes (template below).
-   - For `wontfix`, close the issue, with the comment depending on *why*:
+   - For `wontfix`, close the issue, with the comment depending on *why*. If the issue records an ADR, first ask to open a follow-up issue that carries just the ADR, labelled `ready-for-agent`, and link it from the closing comment; implementing it writes the ADR.
      - **Already implemented**: the change already exists in the codebase. Point to where it lives; do **not** record it as out of scope (that record is for *rejected* requests, not built ones).
      - **Rejected (bug)**: give a polite explanation, then close.
      - **Rejected (enhancement)**: post an `Out of scope:` closing comment, then close ([OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)).
