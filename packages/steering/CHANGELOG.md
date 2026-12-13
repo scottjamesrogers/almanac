@@ -4,4 +4,5 @@
 
 - Add `steering`, skills that improve the agent's own instructions and skills, meant for user level.
 - Add `retro` and `writing-for-agents`, adapted from mattpocock/skills. `retro` loads `writing-for-agents` by name, not through a harness's skill tool.
+- `retro` reviews any agent session, not only a coding one.
 - Each skill carries the upstream licence in its own folder.
