@@ -37,7 +37,7 @@ Skills for taking a change in a code repository from idea to merged pull request
 - `diagnosing-bugs` — a diagnosis loop for hard bugs and performance regressions.
 - `code-review` — review the changes since a fixed point against the project's standards and the spec.
 - `pr` — write a pull request description.
-- `issue-tracker` — which issue tracker a project uses, its triage labels and where each record goes. The project's own instructions name the tracker; if they don't, the skill asks.
+- `issue-tracker` — which issue tracker a project uses, its triage labels and whether pull requests are triaged. The project's own instructions name the tracker; if they don't, the skill asks.
 
 Adapted from [mattpocock/skills](https://github.com/mattpocock/skills), except `issue-tracker`; see [`PROVENANCE.md`](packages/software-development/PROVENANCE.md). Changes: [`CHANGELOG.md`](packages/software-development/CHANGELOG.md). Until 2.0.0 this package was called `engineering`.
 
