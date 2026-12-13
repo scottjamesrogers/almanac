@@ -8,7 +8,15 @@ Each package is released on its own, tagged `<package>-v<version>`; its changes 
 
 ### core
 
-- `core` — an always-on instruction for every session at user level. For now it is a stub: ask a harness which almanac context is loaded, and it answers `core`.
+- `core` — the always-on instructions for every session at user level, one per concern. Each is a floor, which a project may tighten but never loosen, or a default, which a project may override.
+  - `precedence` — how a project's own instructions relate to floors and defaults.
+  - `authority` (floor) — act only with explicit authority; only the user lifts a gate.
+  - `secrets` (floor) — keep secret values out of output, logs, command arguments and git.
+  - `verification` (default) — check writes and report outcomes as they are.
+  - `grounding` (default) — check specifics against their source.
+  - `language` (default) — British English.
+
+What makes an instruction always-on is decided in [ADR 0003](docs/adr/0003-admit-always-on-instructions-by-test.md).
 
 Changes: [`CHANGELOG.md`](packages/core/CHANGELOG.md).
 
@@ -56,6 +64,8 @@ HOME="$T" apm compile -g
 | Copilot CLI | `COPILOT_HOME="$T/.copilot"` | `GH_TOKEN="$(gh auth token)"` |
 | Pi | `PI_CODING_AGENT_DIR="$T/.pi/agent"` | Copy `~/.pi/agent/auth.json` into it |
 | OpenCode | `XDG_CONFIG_HOME="$T/.config"`, and `opencode run --standalone`: without it, the background service keeps the real config | Unchanged; it lives under `XDG_DATA_HOME` |
+
+To check a harness got its instructions, ask it to quote its user-level Authority instruction word for word. It should quote the `## Authority (floor)` section from `core`.
 
 Delete `$T` when you are done, copied sign-ins included.
 
