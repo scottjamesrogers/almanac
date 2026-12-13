@@ -7,6 +7,8 @@
 - Add `issue-tracker`: which issue tracker a project uses, its triage labels and whether pull requests are triaged, for any tracker. Skills that use the tracker load it in place of upstream's setup skill.
 - `grill-with-docs` records in an issue on the project's issue tracker, not on the repository's remote.
 - The new skills differ from upstream in these ways:
+  - Skills load other skills by name, not through a harness's skill tool or a slash command.
+  - Skills that use the issue tracker load `issue-tracker` in place of `setup-matt-pocock-skills`, and name the project's issue tracker, not a provider.
   - `code-review`, `codebase-design` and `improve-codebase-architecture` do the work themselves when the harness has no sub-agents, and say so.
   - `triage` and `improve-codebase-architecture` record glossary terms and ADRs in the issue, not in repository files; `to-spec` carries them into the spec, `triage` moves a rejected issue's ADR to a follow-up issue, and `implement` writes them to the repository with the change.
   - `triage` records a rejected request in the comment that closes it and finds earlier ones on the issue tracker, not in repository files.

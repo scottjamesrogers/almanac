@@ -28,3 +28,7 @@ An issue is ready when it carries `ready-for-agent` or `ready-for-human`. If the
 ## Pull requests
 
 Pull requests are not triaged unless the project's instructions say external pull requests are a request surface. A pull request is external when its author isn't an owner, member or collaborator of the project.
+
+## Closing
+
+To close an item with a reason, post the reason as a comment first, then close it.

@@ -61,7 +61,7 @@ The reason should be durable. Avoid referencing temporary circumstances ("we're 
 
 ## When to check for prior rejections
 
-During triage (Step 1: Gather context), search the tracker's closed `wontfix` issues and pull requests for closing comments whose first line after the triage disclaimer is `Out of scope:`. Go by the latest rejection of each concept; it lists the earlier ones. When evaluating a new issue:
+During triage (Step 1: Gather context), search the tracker's closed `wontfix` issues and pull requests for closing comments that open `Out of scope:`, after the triage disclaimer if there is one. Go by the latest rejection of each concept; it lists the earlier ones. When evaluating a new issue:
 
 - Check if the request matches an existing out-of-scope concept
 - Matching is by concept similarity, not keyword: "night theme" matches "Out of scope: dark mode"
@@ -70,7 +70,7 @@ During triage (Step 1: Gather context), search the tracker's closed `wontfix` is
 
 The maintainer may:
 
-- **Confirm**: the new issue gets its own `Out of scope:` closing comment for the same concept, listing the earlier rejections under "Prior requests", then is closed
+- **Confirm**: the new issue gets its own `Out of scope:` closing comment for the same concept, listing under "Prior requests" the earlier rejections since the concept was last reconsidered, then is closed
 - **Reconsider**: comment on the latest rejection that the concept has been reconsidered, linking the new issue, which proceeds through normal triage
 - **Disagree**: the issues are related but distinct, proceed with normal triage
 
@@ -83,7 +83,7 @@ Do **not** record a rejection when something is closed as `wontfix` because it's
 The flow:
 
 1. Maintainer decides a feature request is out of scope
-2. Search for earlier rejections of the same concept
+2. Search for earlier rejections of the same concept since it was last reconsidered
 3. Post the closing comment: `Out of scope: <concept>`, the decision, the reason, and any earlier rejections under "Prior requests"
 4. Close the issue with the `wontfix` label
 
