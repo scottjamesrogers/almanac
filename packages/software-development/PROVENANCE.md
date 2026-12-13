@@ -27,13 +27,13 @@ Review the upstream diff for every skill below before moving the pin.
 | `to-tickets` | `skills/engineering/to-tickets/` |
 | `triage` | `skills/engineering/triage/` |
 
-`codebase-design`, `diagnosing-bugs`, `domain-modeling`, `pr` and every `agents/openai.yaml` are unchanged from upstream.
+`diagnosing-bugs`, `domain-modeling`, `pr` and every `agents/openai.yaml` are unchanged from upstream.
 
 `issue-tracker` is not from upstream. It is written for this package, and replaces upstream's `setup-matt-pocock-skills` and the per-repository files that skill writes.
 
 ## Edits from upstream
 
 1. **Harness-neutral loading.** Skills are loaded by name, not through a harness's skill tool or a slash command. (`grill-with-docs`, `implement`, `improve-codebase-architecture`, `tdd`, `triage`)
-2. **Sub-agent fallback.** Facts are looked up directly when no sub-agent is available. (`grilling`)
+2. **Sub-agent fallback.** When no sub-agent is available, the work is done directly, and a skill that reports says so. (`code-review`, `codebase-design`, `grilling`, `improve-codebase-architecture`)
 3. **Alignment records go in the issue.** Glossary terms and ADRs settled while grilling are kept in the body of an issue, not in repository files; they are written to the repository when the issue is implemented. Opening an issue needs the user's say-so. (`grill-with-docs`, including its description)
 4. **The tracker comes from `issue-tracker`.** Where upstream says the tracker and its labels "should have been provided", or sends the user to `setup-matt-pocock-skills`, the skill loads `issue-tracker`. Issues go to the project's issue tracker, not to a named provider or the repository's remote. (`code-review`, `grill-with-docs`, `implement`, `to-spec`, `to-tickets`, `triage`)
