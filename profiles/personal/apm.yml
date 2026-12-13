@@ -6,3 +6,5 @@ targets: [claude, codex, copilot, opencode, pi]
 dependencies:
   apm:
     - scottjamesrogers/almanac/packages/core#2.0.x
+    - scottjamesrogers/almanac/packages/steering#1.0.x
+    - scottjamesrogers/almanac/packages/delegation#1.0.x
