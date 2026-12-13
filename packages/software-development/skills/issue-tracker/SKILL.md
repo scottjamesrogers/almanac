@@ -1,6 +1,6 @@
 ---
 name: issue-tracker
-description: Conventions for a project's issue tracker - which tracker it is, its triage labels, and where each record goes. Load it before reading from or writing to the tracker.
+description: Conventions for a project's issue tracker - which tracker it is, its triage labels, and whether pull requests are triaged. Load it before reading from or writing to the tracker.
 ---
 
 The issue tracker is the remote service where the project's issues live, such as GitHub Issues or Linear. These conventions hold for any tracker. Operate it with its own tools.
@@ -25,8 +25,10 @@ Skills use five triage roles. Each role's label has the role's name, unless the 
 
 An issue is ready when it carries `ready-for-agent` or `ready-for-human`. If the tracker lacks a label a skill needs, ask the user before creating it.
 
-## Where records go
+## Pull requests
 
-- A spec, a ticket or a bug report is an issue. A ticket split from a spec is linked to it as a sub-issue where the tracker supports one, otherwise with `Part of <spec>` at the top of its body.
-- Triage notes, agent briefs and the reason for closing are comments on the issue. Post the reason before closing.
-- Pull requests are not triaged unless the project's instructions say external pull requests are a request surface.
+Pull requests are not triaged unless the project's instructions say external pull requests are a request surface. A pull request is external when its author isn't an owner, member or collaborator of the project.
+
+## Closing
+
+To close an item with a reason, post the reason as a comment first, then close it.
