@@ -20,13 +20,26 @@ What makes an instruction always-on is decided in [ADR 0003](docs/adr/0003-admit
 
 Changes: [`CHANGELOG.md`](packages/core/CHANGELOG.md).
 
-### engineering
+### software-development
+
+Skills for taking a change in a code repository from idea to merged pull request. Install it at project level. A project that wants only some of the skills lists them with `skills:` on the dependency.
 
 - `grill-with-docs` — sharpen a plan or design through an interview, recording glossary terms and ADRs in an issue as they settle.
 - `grilling` — stress-test a plan, decision or idea one round of questions at a time.
 - `domain-modeling` — build and sharpen a project's domain model, its glossary and ADRs.
+- `to-spec` — turn the conversation into a spec on the project's issue tracker.
+- `to-tickets` — break a plan or spec into tracer-bullet tickets, each declaring what blocks it.
+- `triage` — move issues through the triage labels, verifying them and writing agent-ready briefs.
+- `implement` — build a piece of work from a spec or tickets, test-first where possible, then review it.
+- `tdd` — build features or fix bugs test-first.
+- `codebase-design` — the shared vocabulary for designing deep modules.
+- `improve-codebase-architecture` — scan a codebase for chances to deepen modules, then grill through the one you pick.
+- `diagnosing-bugs` — a diagnosis loop for hard bugs and performance regressions.
+- `code-review` — review the changes since a fixed point against the project's standards and the spec.
+- `pr` — write a pull request description.
+- `issue-tracker` — which issue tracker a project uses, its triage labels and where each record goes. The project's own instructions name the tracker; if they don't, the skill asks.
 
-Adapted from [mattpocock/skills](https://github.com/mattpocock/skills); see [`PROVENANCE.md`](packages/engineering/PROVENANCE.md). Changes: [`CHANGELOG.md`](packages/engineering/CHANGELOG.md).
+Adapted from [mattpocock/skills](https://github.com/mattpocock/skills), except `issue-tracker`; see [`PROVENANCE.md`](packages/software-development/PROVENANCE.md). Changes: [`CHANGELOG.md`](packages/software-development/CHANGELOG.md). Until 2.0.0 this package was called `engineering`.
 
 ## Provision a machine
 
