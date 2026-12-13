@@ -64,7 +64,7 @@ Skills that decide how much to build before building it. Intended for user level
 
 - `proportionate-engineering` — size work to its audience, lifespan and stakes, within the project's or organisation's own standards, and choose what form a capability takes.
 
-almanac's own, adapted from a copy kept before almanac; see [`PROVENANCE.md`](packages/scoping/PROVENANCE.md). Changes: [`CHANGELOG.md`](packages/scoping/CHANGELOG.md).
+Changes: [`CHANGELOG.md`](packages/scoping/CHANGELOG.md).
 
 A package contains every skill its skills load, and no package depends on another; see [ADR 0004](docs/adr/0004-keep-each-package-self-contained.md).
 

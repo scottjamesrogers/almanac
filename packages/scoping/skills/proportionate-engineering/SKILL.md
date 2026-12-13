@@ -77,4 +77,4 @@ Build these only when asked or when the project's or organisation's standards re
 - Before creating a new repository, write one paragraph: the problem, the smallest useful version, and which existing repository could absorb it instead. Get a yes.
 - Not building something, or deleting it, is a good outcome. Say when you think something should not exist.
 
-For a worked example of a prerequisite chain going wrong and the proportionate alternative, read [references/worked-example.md](references/worked-example.md).
+For a worked example of a prerequisite chain going wrong and the proportionate alternative, read [WORKED-EXAMPLE.md](WORKED-EXAMPLE.md).
