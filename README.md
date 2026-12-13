@@ -39,7 +39,9 @@ apm update -g --yes
 apm compile -g
 ```
 
-Run the same commands to keep a machine current. They pick up new patches, and a pin that a minor or major release has moved in the profile.
+A profile is a guide for a kind of machine. Once copied, `~/.apm/apm.yml` is the machine's own: change it as the machine needs.
+
+To keep a machine current, run `apm update -g --yes` and `apm compile -g` again. They pick up new patches within its pins. When a minor or major release moves a pin in the profile, move it in the machine's copy too. Fetching the profile again also does this, but it replaces the whole file, including any changes the machine has made.
 
 Before you start, check the machine's unmanaged context: user-level skills and instruction files that no profile installs. Provisioning leaves it alone, except in two cases:
 
