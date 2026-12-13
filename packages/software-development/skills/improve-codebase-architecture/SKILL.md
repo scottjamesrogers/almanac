@@ -67,5 +67,5 @@ Side effects happen inline as decisions crystallize. Record them in an issue on 
 
 - **Naming a deepened module after a concept not in `GLOSSARY.md`?** Add the term to the issue.
 - **Sharpening a fuzzy term during the conversation?** Update the entry in the issue right there.
-- **User rejects the candidate with a load-bearing reason?** Offer an ADR, framed as: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Only offer when the reason would actually be needed by a future explorer to avoid re-suggesting the same thing; skip ephemeral reasons ("not worth it right now") and self-evident ones.
+- **User rejects the candidate with a load-bearing reason?** Offer an ADR, framed as: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Only offer when the reason would actually be needed by a future explorer to avoid re-suggesting the same thing; skip ephemeral reasons ("not worth it right now") and self-evident ones. If the user accepts, record it in the issue like any other entry; implementing that issue writes the ADR.
 - **Want to explore alternative interfaces for the deepened module?** Load the `codebase-design` skill and use its design-it-twice parallel sub-agent pattern.

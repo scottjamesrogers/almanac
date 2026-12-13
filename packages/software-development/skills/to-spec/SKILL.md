@@ -16,7 +16,7 @@ Load the `issue-tracker` skill for the project's issue tracker and its triage la
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below, then publish it to the project issue tracker. Copy into the spec any glossary terms and ADRs recorded in an issue during the conversation, so they are written to the repository when it is implemented. Apply the `ready-for-agent` triage label - no need for additional triage.
 
 <spec-template>
 
