@@ -10,7 +10,7 @@
   - `code-review`, `codebase-design` and `improve-codebase-architecture` do the work directly when the harness has no sub-agents.
   - `to-spec` and `to-tickets` label what they publish `needs-triage`, not `ready-for-agent`.
   - `triage` and `improve-codebase-architecture` record glossary terms and ADRs in the issue, not in repository files; `implement` writes them to the repository with the change.
-  - `triage` keeps rejection history in closing comments on the issue tracker, not in an `.out-of-scope/` directory.
+  - `triage` keeps rejection history in closing comments on the issue tracker, not in repository files.
 
 ## 1.0.0
 
