@@ -22,7 +22,7 @@ Changes: [`CHANGELOG.md`](packages/core/CHANGELOG.md).
 
 ### software-development
 
-Skills for taking a change in a code repository from idea to merged pull request. Install it at project level. A project that wants only some of the skills lists them with `skills:` on the dependency.
+Skills for taking a change in a code repository from idea to merged pull request. Intended for project level. A project that wants only some of the skills lists them with `skills:` on the dependency.
 
 - `grill-with-docs` — sharpen a plan or design through an interview, recording glossary terms and ADRs in an issue as they settle.
 - `grilling` — stress-test a plan, decision or idea one round of questions at a time.
@@ -43,7 +43,7 @@ Adapted from [mattpocock/skills](https://github.com/mattpocock/skills), except `
 
 ### steering
 
-Skills that improve the agent's own instructions and skills. Install it at user level, as both profiles do.
+Skills that improve the agent's own instructions and skills. Intended for user level, as both profiles install it.
 
 - `retro` — review a session and suggest improvements to the agent's environment, such as its instructions, checks and tools.
 - `writing-for-agents` — how to write a skill, an `AGENTS.md` or any other document an agent reads.
@@ -52,7 +52,7 @@ Adapted from [mattpocock/skills](https://github.com/mattpocock/skills); see [`PR
 
 ### delegation
 
-Skills that pass work to another agent. Install it at user level, as both profiles do.
+Skills that pass work to another agent. Intended for user level, as both profiles install it.
 
 - `handoff` — compact the conversation into a document another agent can pick the work up from.
 
