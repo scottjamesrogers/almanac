@@ -2,9 +2,9 @@
 
 ## Origin
 
-`proportionate-engineering` is almanac's own skill, not from upstream. It is adapted from the copy in the earlier skills home's `agent-kit`, which was not under version control, so there is no repository or commit to pin. Decided in #22.
+`proportionate-engineering` is almanac's own skill, not from upstream. It is adapted from a copy kept before almanac, in a collection called `agent-kit` that was not under version control, so there is no repository or commit to pin. Decided in #22.
 
-## Adaptations from the earlier skills home
+## Adaptations from that copy
 
 1. **Context-neutral.** A project's or organisation's own standards and objectives come first, and the skill sizes work beyond them to its audience, lifespan and stakes. Its budget, rungs and tiers are starting points those standards override. The framing for a single user's personal tooling is gone.
 2. **How much to build.** The guidance from #17 is folded in: robustness scales with audience and lifespan; security scales with privilege and data sensitivity whatever the audience; layer early and extract late; defer speculative capabilities with a recorded trigger; prefer simple mechanisms and state the scale assumption that makes them enough; give anything that installs, migrates or holds data a rollback path in proportion to the data's value.

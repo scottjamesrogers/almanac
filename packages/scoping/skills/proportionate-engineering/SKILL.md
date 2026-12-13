@@ -5,7 +5,7 @@ description: Use before building tooling, choosing what form a capability takes,
 
 # Proportionate engineering
 
-Default engineering norms are calibrated for software with many users, adversaries, uptime and long-lived teams. Applied to every task, they turn each prerequisite into a project, and the outcome is never reached. Size the work to its own audience, lifespan and stakes.
+Conventional engineering norms are calibrated for software with many users, adversaries, uptime and long-lived teams. Applied to every task, they turn each prerequisite into a project, and the outcome is never reached. Size the work to its own audience, lifespan and stakes.
 
 A project's or organisation's own standards come first: review, testing, security, approved tools, how things ship. They set what the work must meet, and this skill sizes everything beyond them. The budget, rungs and tiers below are starting points those standards override.
 
@@ -42,7 +42,7 @@ Start on the lowest rung that could work, and climb only on the evidence each ru
 6. **A remote service:** many users depend on it, or it needs central governance.
 7. **A native extension:** it needs a harness's lifecycle, UI or context hooks.
 
-State the rung when proposing anything. Deprecated-but-working, and "not how a platform team would do it", are acceptable when the risk is contained and the context's standards allow it: say so in one line and move on.
+State the rung when proposing anything. Deprecated-but-working, and "not how a platform team would do it", are acceptable when the risk is contained and the project's or organisation's standards allow it: say so in one line and move on.
 
 ## 4. Scale robustness and security
 
@@ -56,7 +56,7 @@ Robustness (testing, versioning, distribution) scales with audience and lifespan
 
 Security scales with privilege and data sensitivity, whatever the audience. A one-off script with write access to production or to someone's data gets the care its access calls for, not the care its audience calls for.
 
-- **Layer early, extract late.** Keep logic separate from its interface from the start; move it into a package or service of its own only when a second consumer arrives.
+- **Layer early, extract late.** Keep logic separate from its interface from the start; move it into a library or service of its own only when a second consumer arrives.
 - **Defer speculative capabilities.** Record the trigger that would justify one ("add a cache if a run takes over a minute") and build it when the trigger fires.
 - **Prefer simple mechanisms, and state the scale assumption** that makes them enough ("a JSON file is enough below a few thousand records").
 
@@ -68,7 +68,7 @@ At every tier, what gets built carries these properties:
 - **Installs, migrates or holds data:** a rollback path in proportion to the data's value.
 - **Reads fetched content** (web pages, email, documents): treats it as data, so it never triggers actions.
 
-Build these only when asked or when the context's standards require them: horizontal scale, high availability, multi-tenancy, auth on localhost-only tools, plugin systems, abstractions over a single backend, config frameworks, a database where a file works, a service where a CLI works, observability stacks.
+Build these only when asked or when the project's or organisation's standards require them: horizontal scale, high availability, multi-tenancy, auth on localhost-only tools, plugin systems, abstractions over a single backend, config frameworks, a database where a file works, a service where a CLI works, observability stacks.
 
 ## 6. How to behave
 
