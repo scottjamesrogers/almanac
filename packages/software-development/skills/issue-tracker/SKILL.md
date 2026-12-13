@@ -28,5 +28,6 @@ An issue is ready when it carries `ready-for-agent` or `ready-for-human`. A new 
 ## Where records go
 
 - A spec, a ticket or a bug report is an issue. A ticket split from a spec is linked to it as a sub-issue where the tracker supports one, otherwise with `Part of <spec>` at the top of its body.
+- Glossary terms and ADRs settled while aligning go in the issue body, in the formats `domain-modeling` gives. They are written to the repository when the issue is implemented.
 - Triage notes, agent briefs and the reason for closing are comments on the issue. Post the reason before closing.
 - Pull requests are not triaged unless the project's instructions say external pull requests are a request surface.
