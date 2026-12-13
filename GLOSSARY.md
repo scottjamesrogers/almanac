@@ -9,7 +9,7 @@ An agent tool that loads context, such as Claude Code, Codex, Copilot CLI, OpenC
 _Avoid_: Agent, client, runtime
 
 **Package**:
-A folder under `packages/` that installs as one unit of agent context: skills, always-on instructions, or both.
+A folder under `packages/` that is released as one unit of agent context: skills, always-on instructions, or both. A consumer may install all of it or a subset of its skills.
 _Avoid_: Bundle, module
 
 **Release**:
@@ -37,5 +37,13 @@ An **Always-on instruction** at user level that a project's own instructions may
 _Avoid_: Preference, fallback
 
 **Unmanaged context**:
-User-level context on a machine that no **Profile** installs, such as a skill or instruction file written by hand. Provisioning leaves it alone unless it blocks or clashes with a **Package**.
+Context that no **Package** installs, at user level or in a project, such as a skill or instruction file written by hand. An install leaves it alone unless it clashes with a **Package**.
 _Avoid_: Hand-written, local, custom context
+
+**Project skill**:
+A skill kept in a project's own repository on purpose, such as a domain skill: **Unmanaged context** that is meant to stay.
+_Avoid_: Local skill, custom skill, unmanaged skill
+
+**Issue tracker**:
+The remote service where a project's issues live, such as GitHub Issues or Linear.
+_Avoid_: Board, backlog, task manager, ticket system
