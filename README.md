@@ -10,8 +10,8 @@ Each package is released on its own, tagged `<package>-v<version>`; its changes 
 
 - `core` — the always-on instructions for every session at user level, one per concern. Each is a floor, which a project may tighten but never loosen, or a default, which a project may override.
   - `precedence` — how a project's own instructions relate to floors and defaults.
-  - `authority` (floor) — act only with explicit authority; only the user lifts a gate.
-  - `secrets` (floor) — keep secret values out of output, logs, command arguments and git.
+  - `authority` (floor) — each kind of action needs its own explicit authority, and only the user gives it.
+  - `secrets` (floor) — keep secret values out of context, output, logs, command arguments and git.
   - `verification` (default) — check writes and report outcomes as they are.
   - `grounding` (default) — check specifics against their source.
   - `language` (default) — British English.
