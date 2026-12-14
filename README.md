@@ -12,7 +12,7 @@ almanac packages instructions and skills for AI coding harnesses. You install th
 | [`delegation`](packages/delegation) | User level | Skills that pass work to another agent |
 | [`scoping`](packages/scoping) | User level | Skills that decide how much to build before building it |
 
-Each package is released on its own, and its `CHANGELOG.md` says what changed. Pin a package to a minor version with `#<major>.<minor>.x`, as the examples below do.
+Each package is released on its own, and its `CHANGELOG.md` says what changed. Pin a package to a minor version with `#<major>.<minor>.x`, as the profiles and the project example below do.
 
 ## Provision a machine
 
@@ -25,11 +25,11 @@ apm update -g --yes
 apm compile -g
 ```
 
-The copy at `~/.apm/apm.yml` is the machine's own. To keep it current, run the last two commands again, and when the profile moves a pin, move it in your copy too.
+The copy at `~/.apm/apm.yml` is the machine's own. To keep it current, run the last two commands again, and when the profile moves a pin, move it in your copy too. To remove a package, see [`apm uninstall`](https://microsoft.github.io/apm/reference/cli/uninstall/).
 
 ## Adopt a package in a project
 
-At project level, a package reaches every session in one repository. From the project's root, create `apm.yml`:
+At project level, a package reaches every session in one repository. From the project's root, create `apm.yml`. Its [`targets`](https://microsoft.github.io/apm/consumer/choose-harnesses/#declare-targets) are the harnesses it installs for:
 
 ```yaml
 name: my-project
@@ -41,7 +41,7 @@ dependencies:
     - scottjamesrogers/almanac/packages/software-development#2.0.x
 ```
 
-Then run `apm install`, and commit `apm.yml`, `apm.lock.yaml` and the files the install wrote. For what else to commit, and for checking the install in CI, see [APM's quickstart](https://microsoft.github.io/apm/quickstart/).
+Then run `apm install`, and commit `apm.yml`, `apm.lock.yaml`, and the skill folders and `.gitignore` entry the install wrote. To check the install in CI, see [APM's quickstart](https://microsoft.github.io/apm/quickstart/).
 
 ## Licence
 
