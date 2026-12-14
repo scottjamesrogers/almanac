@@ -10,6 +10,7 @@ The versioned record of the context an AI working environment runs with — inst
 - Admit an always-on instruction only if it passes the test in ADR 0003. Write it without `applyTo`, and mark a user-level one as a floor or default in its heading.
 - Edit skills only under `packages/`; `.claude/skills/` and `.agents/skills/` are installed copies, refreshed by `apm install`.
 - This repository is public. Never add work content or private personal details.
+- Keep the README a quick start for people using almanac: link to APM's documentation rather than restating it, and leave out what only someone maintaining almanac needs.
 
 ## Releasing a package
 
