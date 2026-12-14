@@ -70,7 +70,7 @@ A package contains every skill its skills load, and no package depends on anothe
 
 ## Provision a machine
 
-A machine installs its user-level context from a copy of one profile in [`profiles/`](profiles): `personal` or `work`. You need the APM CLI (`brew install apm`).
+A machine installs its user-level context from a copy of one profile in [`profiles/`](profiles): `personal` or `work`. You need the APM CLI; see [APM's installation guide](https://microsoft.github.io/apm/getting-started/installation/).
 
 ```sh
 mkdir -p ~/.apm
@@ -130,9 +130,11 @@ A project that keeps its own copies of shared skills, under `.agents/skills/`, `
    - Anything else: drop it.
 3. Remove the copy. An unmanaged skill with the same name as a package skill makes the whole install fail, and nothing changes.
 
-If the machine's profile installs the package at user level, stop there: the project relies on that install rather than adding the package, so no skill is installed at both levels ([ADR 0004](docs/adr/0004-keep-each-package-self-contained.md)). Otherwise, add it to the project's `apm.yml`, whole or as a subset of its skills, run `apm install`, and commit `apm.yml` and `apm.lock.yaml`:
+If the machine's profile installs the package at user level, stop there: the project relies on that install rather than adding the package, so no skill is installed at both levels ([ADR 0004](docs/adr/0004-keep-each-package-self-contained.md)). Otherwise, add it to the project's `apm.yml`, whole or as a subset of its skills, run `apm install`, and commit `apm.yml`, `apm.lock.yaml`, the installed skill files and the `apm_modules/` entry that APM adds to `.gitignore`:
 
 ```yaml
+# Keep only the harnesses the project uses:
+targets: [claude, codex, opencode, pi]
 dependencies:
   apm:
     # The whole package:
@@ -143,6 +145,8 @@ dependencies:
       ref: 2.0.x
       skills: [grilling, domain-modeling]
 ```
+
+In CI, [`apm audit --ci`](https://microsoft.github.io/apm/reference/cli/audit/) checks the installed files against `apm.lock.yaml`.
 
 Two more steps, where they apply:
 
