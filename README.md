@@ -134,7 +134,7 @@ If the machine's profile installs the package at user level, stop there: the pro
 
 ```yaml
 # Keep only the harnesses the project uses:
-targets: [claude, codex, opencode, pi]
+targets: [claude, codex, copilot, opencode, pi]
 dependencies:
   apm:
     # The whole package:
