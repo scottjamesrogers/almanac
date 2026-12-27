@@ -10,7 +10,7 @@
 Before moving the pin, treat each skill below by its kind (ADR 0005):
 
 - **Adapted:** review its upstream diff and reapply its edits.
-- **Composed:** review the upstream diff of every source it lists, and carry over or decline each refinement to a part it took, noting each declined one here.
+- **Composed:** review the upstream diff of every source it lists, and carry over or decline each refinement to a part it took, noting each declined one in this file.
 - **Own:** nothing to review; it has no upstream source.
 
 ## Skills
@@ -34,7 +34,7 @@ Before moving the pin, treat each skill below by its kind (ADR 0005):
 
 `diagnosing-bugs`, `domain-modeling`, `pr` and every `agents/openai.yaml` are unchanged from upstream.
 
-`issue-tracker` is not from upstream. It is written for this package, and replaces upstream's `setup-matt-pocock-skills` and the per-repository files that skill writes.
+`issue-tracker` replaces upstream's `setup-matt-pocock-skills` and the per-repository files that skill writes.
 
 ## Edits from upstream
 
