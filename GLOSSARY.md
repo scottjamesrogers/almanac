@@ -44,6 +44,22 @@ _Avoid_: Hand-written, local, custom context
 A skill kept in a project's own repository on purpose, such as a domain skill: **Unmanaged context** that is meant to stay.
 _Avoid_: Local skill, custom skill, unmanaged skill
 
+**Upstream**:
+A repository almanac takes skills from, pinned to one commit for each **Package**.
+_Avoid_: Source repo, origin
+
+**Adapted skill**:
+A skill with one **Upstream** source that keeps that skill's shape (its name, purpose and steps in order), with each edit from it recorded.
+_Avoid_: Tracked skill, fork
+
+**Composed skill**:
+A skill with almanac's own shape, built from parts of one or more **Upstream** skills and keeping their wording where it still fits, with each source recorded.
+_Avoid_: Derived skill, fork, remix
+
+**Own skill**:
+A skill in a **Package** with no **Upstream** source.
+_Avoid_: Original skill, custom skill, project skill
+
 **Issue tracker**:
 The remote service where a project's issues live, such as GitHub Issues or Linear.
 _Avoid_: Board, backlog, task manager, ticket system

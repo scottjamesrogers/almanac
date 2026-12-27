@@ -7,25 +7,30 @@
 - **Licence:** MIT; each skill carries the upstream notice in its own `LICENSE`, so it travels with every installed copy
 - **Additional attribution:** `pr` carries its own `CREDITS.md` and `metadata.credits`, unchanged from upstream
 
-Review the upstream diff for every skill below before moving the pin.
+Before moving the pin, treat each skill below by its kind (ADR 0005):
+
+- **Adapted:** review its upstream diff and reapply its edits.
+- **Composed:** review the upstream diff of every source it lists, and carry over or decline each refinement to a part it took, noting each declined one here.
+- **Own:** nothing to review; it has no upstream source.
 
 ## Skills
 
-| Skill | Upstream path |
-|---|---|
-| `code-review` | `skills/engineering/code-review/` |
-| `codebase-design` | `skills/engineering/codebase-design/` |
-| `diagnosing-bugs` | `skills/engineering/diagnosing-bugs/` |
-| `domain-modeling` | `skills/engineering/domain-modeling/` |
-| `grill-with-docs` | `skills/engineering/grill-with-docs/` |
-| `grilling` | `skills/productivity/grilling/` |
-| `implement` | `skills/engineering/implement/` |
-| `improve-codebase-architecture` | `skills/engineering/improve-codebase-architecture/` |
-| `pr` | `skills/engineering/pr/` |
-| `tdd` | `skills/engineering/tdd/` |
-| `to-spec` | `skills/engineering/to-spec/` |
-| `to-tickets` | `skills/engineering/to-tickets/` |
-| `triage` | `skills/engineering/triage/` |
+| Skill | Kind | Upstream path |
+|---|---|---|
+| `code-review` | adapted | `skills/engineering/code-review/` |
+| `codebase-design` | adapted | `skills/engineering/codebase-design/` |
+| `diagnosing-bugs` | adapted | `skills/engineering/diagnosing-bugs/` |
+| `domain-modeling` | adapted | `skills/engineering/domain-modeling/` |
+| `grill-with-docs` | adapted | `skills/engineering/grill-with-docs/` |
+| `grilling` | adapted | `skills/productivity/grilling/` |
+| `implement` | adapted | `skills/engineering/implement/` |
+| `improve-codebase-architecture` | adapted | `skills/engineering/improve-codebase-architecture/` |
+| `issue-tracker` | own | — |
+| `pr` | adapted | `skills/engineering/pr/` |
+| `tdd` | adapted | `skills/engineering/tdd/` |
+| `to-spec` | adapted | `skills/engineering/to-spec/` |
+| `to-tickets` | adapted | `skills/engineering/to-tickets/` |
+| `triage` | adapted | `skills/engineering/triage/` |
 
 `diagnosing-bugs`, `domain-modeling`, `pr` and every `agents/openai.yaml` are unchanged from upstream.
 
