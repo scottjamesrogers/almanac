@@ -39,7 +39,7 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 
 Record each glossary term and ADR where the current phase writes. While aligning (agreeing what an issue will deliver before it is implemented), add it in the same format to the issue the alignment skill names, or else the issue being aligned; it reaches these files when that issue is implemented. While implementing, write it to `GLOSSARY.md` and `docs/adr/`.
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+While implementing, create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
 
 ## During the session
 

@@ -48,7 +48,7 @@ When a decision needs evidence that only new code can produce, propose a spike a
 
 1. Answers one question within a time box.
 2. Runs in a detached worktree beside the repository, `git worktree add --detach ../<repo>-spike-<issue>`, unless the project's instructions name another place.
-3. Posts its answer as a comment on the issue, then removes the worktree with `git worktree remove --force`. Nothing else is kept.
+3. Posts its answer as a comment on the issue, then removes the worktree with `git worktree remove --force`. Only that answer is kept.
 
 A spike that outgrows its time box becomes an issue of its own.
 

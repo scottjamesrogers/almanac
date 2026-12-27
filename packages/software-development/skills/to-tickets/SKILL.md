@@ -22,7 +22,7 @@ If you have not already explored the codebase, do so to understand the current s
 
 Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change."
 
-This is aligning: write nothing to the repository or its working copy, and record on the issue tracker (`issue-tracker` says what that allows). Find facts within that boundary; a fact that needs new code is a spike. A prefactor is a ticket, not a change made now.
+This is aligning: write nothing to the repository or its working copy, and record on the issue tracker (the `issue-tracker` skill says what that allows). Find facts within that boundary; a fact that needs new code is a spike. A prefactor becomes a ticket.
 
 ### 3. Draft vertical slices
 

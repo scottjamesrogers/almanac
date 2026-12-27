@@ -15,6 +15,8 @@ This command is _informed_ by the project's domain model and built on a shared d
 
 ## Process
 
+This is aligning: write nothing to the repository or its working copy, and record on the project's issue tracker (load the `issue-tracker` skill for what that allows). Find facts within that boundary, and hold any sub-agent that finds them to it; a fact that needs new code is a spike.
+
 ### 1. Explore
 
 **Scope before you scan: YAGNI.** Deepening a module pays off by making future changes to it easier, so put extra weight on the parts of the codebase that have recently changed. Decide *where* to look before you look:
@@ -62,8 +64,6 @@ Do NOT propose interfaces yet. After the file is written, ask the user: "Which o
 ### 3. Grilling loop
 
 Once the user picks a candidate, load the `grilling` and `domain-modeling` skills. Walk the decision tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
-
-This is aligning: write nothing to the repository or its working copy, and record on the project's issue tracker (load the `issue-tracker` skill for what that allows). Find facts within that boundary, and hold any sub-agent that finds them to it; a fact that needs new code is a spike.
 
 Side effects happen inline as decisions crystallize: add each glossary term and ADR to the issue body. Use the issue the user names; if there is none, ask before opening one.
 
