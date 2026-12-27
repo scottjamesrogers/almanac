@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- Record whether each skill is adapted from upstream or almanac's own.
+
 ## 2.0.0
 
 - Rename the package from `engineering` to `software-development`. Install it from `packages/software-development`; `engineering` 1.0.0 stays installable from its tag.
