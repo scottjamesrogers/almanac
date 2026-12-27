@@ -63,3 +63,11 @@ _Avoid_: Original skill, custom skill, project skill
 **Issue tracker**:
 The remote service where a project's issues live, such as GitHub Issues or Linear.
 _Avoid_: Board, backlog, task manager, ticket system
+
+**Alignment**:
+Agreeing what an issue will deliver before it is implemented, recorded only on the **Issue tracker**.
+_Avoid_: Refinement, planning, grooming
+
+**Spike**:
+A time-boxed experiment that answers one question for **Alignment**, run apart from the project's working copy, with only its answer kept, on the **Issue tracker**.
+_Avoid_: Probe, prototype, proof of concept

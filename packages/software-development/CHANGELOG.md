@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.0
+
+- Aligning writes nothing to the repository or its working copy, and records on the issue tracker. Reading, commands that leave the repository as it was, and files outside it are allowed; writing files in the working copy, creating branches and committing are implementation, which begins only when the user authorises it. `issue-tracker` states the boundary, and `grill-with-docs`, `triage`, `to-spec`, `to-tickets` and `improve-codebase-architecture` state it where they act.
+- A proposal for tracker changes carries only tracker changes. A repository change found while aligning gets an issue of its own.
+- When a decision needs evidence that only new code can produce, the agent proposes a spike and waits for the user's say-so. A spike answers one question within a time box, runs in a detached worktree at `../<repo>-spike-<issue>` unless the project's instructions name another place, posts its answer as a comment on the issue, and removes the worktree.
+- `triage` checks out a pull request in a detached worktree at `../<repo>-pr-<issue>` and removes it afterwards. It no longer switches the user's checkout.
+- `domain-modeling` records glossary terms and ADRs where the current phase writes: in the issue while aligning, in `GLOSSARY.md` and `docs/adr/` while implementing.
+
 ## 2.0.1
 
 - Record whether each skill is adapted from upstream or almanac's own.
