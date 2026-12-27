@@ -1,6 +1,6 @@
 ---
 name: issue-tracker
-description: Conventions for a project's issue tracker - which tracker it is, its triage labels, and whether pull requests are triaged. Load it before reading from or writing to the tracker.
+description: Conventions for a project's issue tracker - which tracker it is, its triage labels, whether pull requests are triaged, and what aligning may write. Load it before reading from or writing to the tracker.
 ---
 
 The issue tracker is the remote service where the project's issues live, such as GitHub Issues or Linear. These conventions hold for any tracker. Operate it with its own tools.
@@ -32,3 +32,24 @@ Pull requests are not triaged unless the project's instructions say external pul
 ## Closing
 
 To close an item with a reason, post the reason as a comment first, then close it.
+
+## Aligning
+
+While aligning (agreeing what an issue will deliver before it is implemented), write nothing to the repository or its working copy, and record on the issue tracker.
+
+- **Allowed:** reading anything; commands that leave the repository as it was, such as existing tests, the project's own commands or `git log`; files outside the repository.
+- **Implementation:** writing files in the working copy, creating branches and committing. It begins only when the user explicitly authorises it.
+
+A proposal for tracker changes carries only tracker changes, so its approval never covers a repository change. When aligning shows the repository needs a change, open an issue for it.
+
+### Spikes
+
+When a decision needs evidence that only new code can produce, propose a spike and wait for the user's say-so. A spike:
+
+1. Answers one question within a time box.
+2. Runs in a detached worktree beside the repository, `git worktree add --detach ../<repo>-spike-<issue>`, unless the project's instructions name another place.
+3. Posts its answer as a comment on the issue, then removes the worktree with `git worktree remove --force`. Nothing else is kept.
+
+A spike that outgrows its time box becomes an issue of its own.
+
+Checking a pull request's diff while aligning uses the same kind of worktree, at `../<repo>-pr-<issue>`, removed the same way, so the user's checkout is never switched.
