@@ -10,9 +10,9 @@ dependencies:
 - repo_url: scottjamesrogers/almanac
   name: almanac
   host: github.com
-  resolved_commit: 4277403b67cbdcf72dac530d529bf9c07eef9bb4
-  resolved_ref: software-development-v5.1.0
-  version: 5.1.0
+  resolved_commit: 02b1bb3926c64b89c0b0c813fda7696a59a9c7e7
+  resolved_ref: software-development-v5.1.1
+  version: 5.1.1
   virtual_path: packages/software-development
   is_virtual: true
   package_type: skill_bundle
@@ -155,7 +155,7 @@ dependencies:
     .agents/skills/diagnosing-bugs/SKILL.md: sha256:849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d
     .agents/skills/diagnosing-bugs/agents/openai.yaml: sha256:3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b
     .agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh: sha256:35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503
-    .agents/skills/domain-modeling/ADR-FORMAT.md: sha256:5db79e432c4f7c789801837194c762781d5d122818cb4c6042094a5fec8ea7b1
+    .agents/skills/domain-modeling/ADR-FORMAT.md: sha256:3cb580f57b05101af90719215f66bf92437f6bb18b8e32d571f1619f8e51a4a9
     .agents/skills/domain-modeling/GLOSSARY-FORMAT.md: sha256:479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6
     .agents/skills/domain-modeling/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .agents/skills/domain-modeling/SKILL.md: sha256:94bee8eae9cee84acd6ee829e57a9a8b4be02713d4002c3b184d0d1cbb531530
@@ -203,7 +203,7 @@ dependencies:
     .claude/skills/diagnosing-bugs/SKILL.md: sha256:849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d
     .claude/skills/diagnosing-bugs/agents/openai.yaml: sha256:3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b
     .claude/skills/diagnosing-bugs/scripts/hitl-loop.template.sh: sha256:35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503
-    .claude/skills/domain-modeling/ADR-FORMAT.md: sha256:5db79e432c4f7c789801837194c762781d5d122818cb4c6042094a5fec8ea7b1
+    .claude/skills/domain-modeling/ADR-FORMAT.md: sha256:3cb580f57b05101af90719215f66bf92437f6bb18b8e32d571f1619f8e51a4a9
     .claude/skills/domain-modeling/GLOSSARY-FORMAT.md: sha256:479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6
     .claude/skills/domain-modeling/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .claude/skills/domain-modeling/SKILL.md: sha256:94bee8eae9cee84acd6ee829e57a9a8b4be02713d4002c3b184d0d1cbb531530
@@ -236,10 +236,10 @@ dependencies:
     .claude/skills/triage/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .claude/skills/triage/SKILL.md: sha256:b825f9604c747deb03a31253e010d117f723c43074cf73c40f5fa73165c4ad12
     .claude/skills/triage/agents/openai.yaml: sha256:91038181cb4929aa7612c806f4d2123d89dbef4ac37f811b8a5a9be4412b42aa
-  content_hash: sha256:1d75819eb8c41997213382044d579acb08e46ada1319e90f604b29815e7c2c8f
+  content_hash: sha256:fc9b20be1f2ebf4c98742bd82e7d2f33a54eed9dc06616967712d96d95462261
   constraint: 5.1.x
-  resolved_tag: software-development-v5.1.0
-  resolved_at: '2026-12-28T13:47:17+00:00'
+  resolved_tag: software-development-v5.1.1
+  resolved_at: '2026-12-28T16:13:28+00:00'
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -439,7 +439,7 @@ deployments:
   owners:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
-  content_hash: sha256:5db79e432c4f7c789801837194c762781d5d122818cb4c6042094a5fec8ea7b1
+  content_hash: sha256:3cb580f57b05101af90719215f66bf92437f6bb18b8e32d571f1619f8e51a4a9
 - kind: project-relative
   target: claude
   value: .claude/skills/domain-modeling/GLOSSARY-FORMAT.md
@@ -988,7 +988,7 @@ deployments:
   owners:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
-  content_hash: sha256:5db79e432c4f7c789801837194c762781d5d122818cb4c6042094a5fec8ea7b1
+  content_hash: sha256:3cb580f57b05101af90719215f66bf92437f6bb18b8e32d571f1619f8e51a4a9
 - kind: project-relative
   target: codex
   value: .agents/skills/domain-modeling/GLOSSARY-FORMAT.md

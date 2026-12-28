@@ -9,7 +9,7 @@ Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 ```md
 # {Short title of the decision}
 
-{1–3 sentences: what was decided and why. Name no issues and don't recount the evidence: the ADR stands on its own.}
+{What was decided and why, short enough to read at a glance. Name no issues and don't recount the evidence: the ADR stands on its own.}
 ```
 
 That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why*, not in filling out sections.
