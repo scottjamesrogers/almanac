@@ -32,6 +32,10 @@ _Avoid_: Approach (alone), design proposal, design digest, technical spec, imple
 A search, made when **Alignment** records a decision that spans issues, for the delivered and aligned issues that decision touches.
 _Avoid_: Impact analysis, retrofit check
 
+**Material finding**:
+A review finding its reviewer doesn't call a judgement call, such as a hard violation of a documented standard, a bug, a requirement missing, partial or wrongly met, or behaviour not asked for.
+_Avoid_: Must-fix finding, blocking finding, real finding
+
 **Triage**:
 Ordering a project's open issues: what's ready, what blocks what, what overlaps or is out of scope, and which to align next. It refines no single issue; that's **Alignment**.
 _Avoid_: Backlog grooming, prioritisation, inbound triage
