@@ -4,7 +4,7 @@ The workflow these skills follow isn't novel: its upstream is `mattpocock/skills
 
 Whether it fits your project comes down to two things:
 
-- **The issue tracker** can be GitHub Issues; Linear, whose statuses map onto the package's states; or another tracker, through the fallbacks `issue-tracker` gives where a tracker lacks a feature. For states or wording of your own, replace `issue-tracker` (below).
+- **The issue tracker** can be GitHub Issues; Linear, whose statuses map onto the package's states; or another tracker, through the fallbacks `issue-tracker` gives for some features a tracker lacks. For states or wording of your own, replace `issue-tracker` (below).
 - **Pull requests must be on GitHub.** `implement` on a pull request, and `land`, use the GitHub command-line tool, and `land` confirms an issue closed only on GitHub Issues.
 
 ## The skills you start
@@ -34,5 +34,5 @@ If `issue-tracker`'s conventions don't suit your tracker, or you want states and
 Three things to know:
 
 - Without the `skills:` list, APM refuses the install, because your skill's name clashes with the package's.
-- `skills:` lists only the skills to include, so a skill added in a later version isn't installed until you add it to the list. Check the [changelog](CHANGELOG.md) before you move your pin.
+- `skills:` lists only the skills to include, so a skill added in a later release isn't installed until you add it to the list. Check the [changelog](CHANGELOG.md) before you move your pin.
 - No example list is given here, because it would change with every minor release.

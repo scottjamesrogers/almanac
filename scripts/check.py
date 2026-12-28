@@ -29,6 +29,9 @@ REPOSITORY = "scottjamesrogers/almanac"
 # Where a package keeps its always-on instruction sources: <package>/.apm/instructions/.
 INSTRUCTIONS_FOLDER = (".apm", "instructions")
 
+# The frontmatter key that makes a skill user-invoked when it's true.
+USER_INVOKED = "disable-model-invocation"
+
 # A frontmatter fence, as APM finds it: a line of three or more hyphens.
 FENCE = re.compile(r"^-{3,}\s*$", re.MULTILINE)
 
@@ -345,8 +348,8 @@ def check_frontmatter(root, files, results):
             folder = segments(path)[-2]
             if data.get("name") != folder:
                 results.fail(path, f"name {data.get('name')!r} doesn't match its folder {folder!r}")
-            if not isinstance(data.get("disable-model-invocation", False), bool):
-                results.fail(path, "disable-model-invocation isn't true or false")
+            if not isinstance(data.get(USER_INVOKED, False), bool):
+                results.fail(path, f"{USER_INVOKED} isn't true or false")
 
 
 def check_readmes(root, files, results):
@@ -369,7 +372,7 @@ def check_readmes(root, files, results):
             data, _ = frontmatter(root, path)
         except (FrontmatterError, UnicodeDecodeError):
             continue  # The frontmatter check reports it.
-        if not isinstance(data, dict) or data.get("disable-model-invocation") is not True:
+        if not isinstance(data, dict) or data.get(USER_INVOKED) is not True:
             continue
         name = parts[-2]
         readme, text = readmes[parts[1]]
