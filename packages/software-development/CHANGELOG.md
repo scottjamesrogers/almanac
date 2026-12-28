@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.0
+
+- `grilling` lets a skill that loads it say which decisions are the agent's to settle and report, rather than put to the user. Without one, every decision is still the user's.
+- `domain-modeling` offers an ADR for a decision not to do something when it's likely to be proposed again, in place of "hard to reverse". A negative ADR uses the ordinary template, titled as what isn't done.
+- `domain-modeling`'s ADR template asks for what was decided and why, names no issues and doesn't recount the evidence, so the ADR stands on its own.
+- `domain-modeling` records a line for the project's instructions as it records glossary terms and ADRs: while aligning, word for word under `### Project instructions` in the issue's Domain notes, with the file and section it goes into; while implementing, in that file. `implement` writes those recorded on the ticket or its spec with the change.
+
 ## 3.0.0
 
 - Aligning writes nothing to the repository or its working copy, and records on the issue tracker. Reading, commands that leave the repository as it was, and files outside it are allowed; writing files in the working copy, creating branches and committing are implementation, which begins only when the user authorises it. `issue-tracker` states the boundary, and `grill-with-docs`, `triage`, `to-spec`, `to-tickets` and `improve-codebase-architecture` state it where they act.
