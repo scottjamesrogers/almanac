@@ -38,7 +38,7 @@ Apply `codebase-design`'s **deletion test** to anything you suspect is shallow: 
 
 ### 2. Present candidates in chat
 
-Present the shortlist directly in chat as Markdown. Do not create a separate report file, launch a browser, or require a report-specific renderer or CDN asset. Add a small plain-text sketch only if it helps.
+Present the shortlist directly in chat as Markdown. Do not create a separate report file, launch a browser, or require a report-specific renderer or CDN asset.
 
 For each candidate, list:
 
