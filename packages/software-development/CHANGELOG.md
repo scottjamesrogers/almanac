@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.1.1
+
+- `domain-modeling`'s ADR template gives no sentence count, which was read as a cap. It asks for what was decided and why, short enough to read at a glance.
+
 ## 5.1.0
 
 - `code-review`'s Standards and Spec sub-agents have no word cap on their reports, which dropped findings on large diffs.
