@@ -10,9 +10,9 @@ dependencies:
 - repo_url: scottjamesrogers/almanac
   name: almanac
   host: github.com
-  resolved_commit: dfcaabd34d686650d080f2baf2687a9e98ea8ad2
-  resolved_ref: software-development-v5.2.0
-  version: 5.2.0
+  resolved_commit: c0150cd806d8526591ceaf992bca8ad52e14788f
+  resolved_ref: software-development-v5.3.0
+  version: 5.3.0
   virtual_path: packages/software-development
   is_virtual: true
   package_type: skill_bundle
@@ -144,7 +144,7 @@ dependencies:
     .agents/skills/align/SKILL.md: sha256:e54af0a9a63d82bbbdf5883641139ff545b1ef01d91584f08024ddbe8cb7cdf2
     .agents/skills/align/agents/openai.yaml: sha256:cd22968e4ff178024c16256cc19ac1be753bcd91bf47f94df473e035798e0865
     .agents/skills/code-review/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-    .agents/skills/code-review/SKILL.md: sha256:eb3f2753420e66a8851f6a3e35e8621eb91c4bb765a113fb85cfb755e5c5740f
+    .agents/skills/code-review/SKILL.md: sha256:2ab7e41a47ccf89a6bf08e3098cc90a4baf498a81ecd541743a7458847c16b75
     .agents/skills/code-review/agents/openai.yaml: sha256:8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352
     .agents/skills/codebase-design/DEEPENING.md: sha256:f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1
     .agents/skills/codebase-design/DESIGN-IT-TWICE.md: sha256:769b999265a6ed18716d6b1dec2395683473d16ef2ac04e1809ba565583c18f6
@@ -164,7 +164,7 @@ dependencies:
     .agents/skills/grilling/SKILL.md: sha256:ea4aec5aae52223978d04d221b98ec2cadd762fa41e4ba432cbe523250315d6e
     .agents/skills/grilling/agents/openai.yaml: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
     .agents/skills/implement/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-    .agents/skills/implement/SKILL.md: sha256:06183cb44ed2135171f3da78eecc9b11fe5f50fd99cc5f829cc2d6c829ffcd84
+    .agents/skills/implement/SKILL.md: sha256:4b03b45b35f0d5ca5134483f0663b323fb1e48cdf1170c3678e85f615270662c
     .agents/skills/implement/agents/openai.yaml: sha256:709cd40970dd2e8480dac34c01673b791967034a7bfc7b1fc142620a33f5b303
     .agents/skills/improve-codebase-architecture/HTML-REPORT.md: sha256:93f587c336652b10b7b9bcfebec5aa7b41f63230ef0f4ef38cc99e119a8e1a9c
     .agents/skills/improve-codebase-architecture/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
@@ -192,7 +192,7 @@ dependencies:
     .claude/skills/align/SKILL.md: sha256:e54af0a9a63d82bbbdf5883641139ff545b1ef01d91584f08024ddbe8cb7cdf2
     .claude/skills/align/agents/openai.yaml: sha256:cd22968e4ff178024c16256cc19ac1be753bcd91bf47f94df473e035798e0865
     .claude/skills/code-review/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-    .claude/skills/code-review/SKILL.md: sha256:eb3f2753420e66a8851f6a3e35e8621eb91c4bb765a113fb85cfb755e5c5740f
+    .claude/skills/code-review/SKILL.md: sha256:2ab7e41a47ccf89a6bf08e3098cc90a4baf498a81ecd541743a7458847c16b75
     .claude/skills/code-review/agents/openai.yaml: sha256:8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352
     .claude/skills/codebase-design/DEEPENING.md: sha256:f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1
     .claude/skills/codebase-design/DESIGN-IT-TWICE.md: sha256:769b999265a6ed18716d6b1dec2395683473d16ef2ac04e1809ba565583c18f6
@@ -212,7 +212,7 @@ dependencies:
     .claude/skills/grilling/SKILL.md: sha256:ea4aec5aae52223978d04d221b98ec2cadd762fa41e4ba432cbe523250315d6e
     .claude/skills/grilling/agents/openai.yaml: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
     .claude/skills/implement/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-    .claude/skills/implement/SKILL.md: sha256:06183cb44ed2135171f3da78eecc9b11fe5f50fd99cc5f829cc2d6c829ffcd84
+    .claude/skills/implement/SKILL.md: sha256:4b03b45b35f0d5ca5134483f0663b323fb1e48cdf1170c3678e85f615270662c
     .claude/skills/implement/agents/openai.yaml: sha256:709cd40970dd2e8480dac34c01673b791967034a7bfc7b1fc142620a33f5b303
     .claude/skills/improve-codebase-architecture/HTML-REPORT.md: sha256:93f587c336652b10b7b9bcfebec5aa7b41f63230ef0f4ef38cc99e119a8e1a9c
     .claude/skills/improve-codebase-architecture/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
@@ -236,10 +236,10 @@ dependencies:
     .claude/skills/triage/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .claude/skills/triage/SKILL.md: sha256:b825f9604c747deb03a31253e010d117f723c43074cf73c40f5fa73165c4ad12
     .claude/skills/triage/agents/openai.yaml: sha256:91038181cb4929aa7612c806f4d2123d89dbef4ac37f811b8a5a9be4412b42aa
-  content_hash: sha256:d2d8e4953959e0fa48689a8f337cece2fe70fd3c2fa1f486da193c95cbdf862a
-  constraint: 5.2.x
-  resolved_tag: software-development-v5.2.0
-  resolved_at: '2026-12-28T17:51:24+00:00'
+  content_hash: sha256:c13bc18de44b2d23489bc8317995b964386b42aef085086ad40f613b8f77cc12
+  constraint: 5.3.x
+  resolved_tag: software-development-v5.3.0
+  resolved_at: '2026-12-28T18:15:09+00:00'
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -313,7 +313,7 @@ deployments:
   owners:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
-  content_hash: sha256:eb3f2753420e66a8851f6a3e35e8621eb91c4bb765a113fb85cfb755e5c5740f
+  content_hash: sha256:2ab7e41a47ccf89a6bf08e3098cc90a4baf498a81ecd541743a7458847c16b75
 - kind: project-relative
   target: claude
   value: .claude/skills/code-review/agents/openai.yaml
@@ -538,7 +538,7 @@ deployments:
   owners:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
-  content_hash: sha256:06183cb44ed2135171f3da78eecc9b11fe5f50fd99cc5f829cc2d6c829ffcd84
+  content_hash: sha256:4b03b45b35f0d5ca5134483f0663b323fb1e48cdf1170c3678e85f615270662c
 - kind: project-relative
   target: claude
   value: .claude/skills/implement/agents/openai.yaml
@@ -862,7 +862,7 @@ deployments:
   owners:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
-  content_hash: sha256:eb3f2753420e66a8851f6a3e35e8621eb91c4bb765a113fb85cfb755e5c5740f
+  content_hash: sha256:2ab7e41a47ccf89a6bf08e3098cc90a4baf498a81ecd541743a7458847c16b75
 - kind: project-relative
   target: codex
   value: .agents/skills/code-review/agents/openai.yaml
@@ -1087,7 +1087,7 @@ deployments:
   owners:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
-  content_hash: sha256:06183cb44ed2135171f3da78eecc9b11fe5f50fd99cc5f829cc2d6c829ffcd84
+  content_hash: sha256:4b03b45b35f0d5ca5134483f0663b323fb1e48cdf1170c3678e85f615270662c
 - kind: project-relative
   target: codex
   value: .agents/skills/implement/agents/openai.yaml
