@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.1.0
+
+- `code-review`'s Standards and Spec sub-agents have no word cap on their reports, which dropped findings on large diffs.
+- `domain-modeling` qualifies a generic noun with the concept that owns it (**Message Action**, not **Action**) when it would mean two things in one context.
+- `implement` loads `tdd` before any change in behaviour, not only "where possible, at pre-agreed seams".
+- `improve-codebase-architecture`'s HTML report renders Mermaid with its default, strict security level.
+- The upstream pin moves to `a4351dd` (27 December 2026).
+
 ## 5.0.2
 
 - The package's own decisions and vocabulary are recorded in its `docs/adr/` and `GLOSSARY.md`. No skill changed.
