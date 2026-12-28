@@ -1,0 +1,3 @@
+# Keep harness configuration out of almanac
+
+almanac versions and delivers context (instructions and skills) and how it is packaged and provisioned, not the configuration of the harnesses that load it, such as permission rules, hooks, sandboxing, extensions and settings. Each harness configures these differently or not at all, APM supports them unevenly across harnesses, and some harnesses have installers of their own, such as Pi's packages, so delivering them would mean tooling for each harness that almanac would have to keep up with. Floors therefore stay instructions the agent follows, not guardrails a harness enforces. Widening almanac to cover harness configuration starts with a change to its scope statement.
