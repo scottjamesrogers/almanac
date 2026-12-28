@@ -46,6 +46,9 @@ List numbers, titles, labels and links first, select the issues that matter, the
 - `gh issue list --state open --json number,title,labels,issueType,blockedBy,parent,subIssues --limit 500`
 - `gh pr list --json number,title,headRefName,closingIssuesReferences,updatedAt` for pull requests and the issues they close
 - `gh issue develop --list <n>` for an issue's linked branches
+- `gh api graphql -F owner='{owner}' -F repo='{repo}' -F pr=<x> -f query='query($owner:String!,$repo:String!,$pr:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$pr){reviewThreads(first:100){nodes{isResolved path comments(first:20){nodes{databaseId body}}}}}}}'` for a pull request's review threads, whether each is resolved, and the id of each thread's first comment, which is the one to reply to
+
+A pull request's **open review comments** are its unresolved review threads, and each other comment on it that asks for a change and has no answer.
 - `gh issue view <n> --json body,comments` for one issue's body
 
 ## Closing
