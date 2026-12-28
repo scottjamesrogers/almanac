@@ -203,6 +203,18 @@ class PackageReferences(CheckTestCase):
         )
         self.assertNotIn("unresolved", out)
 
+    def test_a_profile_that_is_not_a_mapping_fails(self):
+        self.assertFails(
+            base(**{"profiles/p/apm.yml": f"- {PACKAGES}/core\n"}),
+            "p: not counted", "profiles/p/apm.yml: isn't a YAML mapping",
+        )
+
+    def test_an_empty_profile_fails(self):
+        self.assertFails(
+            base(**{"profiles/p/apm.yml": ""}),
+            "p: not counted", "profiles/p/apm.yml: isn't a YAML mapping",
+        )
+
     def test_a_package_that_depends_on_a_package_fails(self):
         self.assertFails(
             base(**{
@@ -317,6 +329,12 @@ class Frontmatter(CheckTestCase):
             SKILL, "no description",
         )
 
+    def test_a_description_that_is_not_text_fails(self):
+        self.assertFails(
+            base(**{SKILL: "---\nname: grilling\ndescription: 42\n---\n"}),
+            SKILL, "description isn't text",
+        )
+
     def test_a_skill_name_that_differs_from_its_folder_fails(self):
         self.assertFails(
             base(**{SKILL: skill("grill")}),
@@ -361,6 +379,19 @@ class NoApplyTo(CheckTestCase):
             base(**{INSTRUCTION: "\ufeff---\ndescription: Scoped.\napplyTo: '**'\n---\n"}),
             INSTRUCTION, "applyTo",
         )
+
+    def test_an_unreadable_frontmatter_outside_packages_fails(self):
+        self.assertFails(
+            base(**{"docs/x.instructions.md": "---\napplyTo: [unclosed\n---\n"}),
+            "docs/x.instructions.md", "frontmatter doesn't parse",
+        )
+
+    def test_other_frontmatter_rules_stop_at_packages(self):
+        self.assertPasses(base(**{
+            "docs/prose.instructions.md": "---\njust prose\n---\n\nText.\n",
+            "docs/twice.instructions.md": "---\nowner: a\nowner: b\n---\n\nText.\n",
+            "docs/none.instructions.md": "Text with no frontmatter.\n",
+        }))
 
     def test_apply_to_in_prose_or_an_example_passes(self):
         self.assertPasses(base(**{

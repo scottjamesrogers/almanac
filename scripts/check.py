@@ -66,12 +66,13 @@ def one_line(error):
     return " ".join(str(error).split())
 
 
+# What reading a YAML file can raise; the YAML check reports each such file.
+UNREADABLE = (yaml.YAMLError, UnicodeDecodeError)
+
+
 def load_yaml(root, path):
-    """A YAML file's first document, or None if it doesn't parse."""
-    try:
-        return yaml.safe_load(read_text(root / path))
-    except (yaml.YAMLError, UnicodeDecodeError):
-        return None
+    """A YAML file's first document."""
+    return yaml.safe_load(read_text(root / path))
 
 
 def duplicate_keys(node):
@@ -96,10 +97,11 @@ def duplicate_keys(node):
 
 
 def frontmatter(root, path):
-    """A Markdown file's frontmatter as a mapping, read the way APM reads it.
+    """A Markdown file's frontmatter, read the way APM reads it, and any keys
+    in it that appear twice.
 
     PyYAML keeps the last of two duplicate keys silently, so duplicates are
-    found in the composed node graph, which the mapping is then built from."""
+    found in the composed node graph, which the data is then built from."""
     text = read_text(root / path)
     if not FENCE.match(text):
         raise NoFrontmatter("no frontmatter")
@@ -114,22 +116,14 @@ def frontmatter(root, path):
         raise FrontmatterError(f"frontmatter doesn't parse: {one_line(error)}") from error
     finally:
         loader.dispose()
-    if not isinstance(data, dict):
-        raise FrontmatterError("frontmatter isn't a mapping")
-    duplicates = duplicate_keys(node)
-    if duplicates:
-        raise FrontmatterError(f"duplicate frontmatter key '{duplicates[0]}'")
-    return data
+    return data, [] if node is None else duplicate_keys(node)
 
 
-def apm_dependencies(data):
-    """A manifest's dependencies.apm entries, or None if they aren't a list."""
-    dependencies = data.get("dependencies") if isinstance(data, dict) else None
-    if dependencies is None:
-        return []
+def apm_dependencies(manifest):
+    """A manifest mapping's dependencies.apm entries, or None if they aren't a list."""
+    dependencies = manifest.get("dependencies") or {}
     entries = dependencies.get("apm") if isinstance(dependencies, dict) else ()
-    if entries is None:
-        return []
+    entries = [] if entries is None else entries
     return entries if isinstance(entries, list) else None
 
 
@@ -140,7 +134,10 @@ def installed_copies(root):
     """The paths apm.lock.yaml records as installed copies."""
     if not (root / "apm.lock.yaml").is_file():
         return []
-    lock = load_yaml(root, "apm.lock.yaml")
+    try:
+        lock = load_yaml(root, "apm.lock.yaml")
+    except UNREADABLE:
+        return []
     if not isinstance(lock, dict):
         return []
     return [
@@ -173,8 +170,8 @@ def segments(path):
 
 
 def is_profile(path):
-    s = segments(path)
-    return len(s) == 3 and s[0] == "profiles" and s[2] == "apm.yml"
+    parts = segments(path)
+    return len(parts) == 3 and parts[0] == "profiles" and parts[2] == "apm.yml"
 
 
 def is_instruction(path):
@@ -183,10 +180,9 @@ def is_instruction(path):
 
 def instruction_package(path):
     """The package whose always-on instruction source this is, or None."""
-    s = segments(path)
-    if is_instruction(path) and len(s) == 5 and s[0] == "packages" and s[2:4] == INSTRUCTIONS_FOLDER:
-        return s[1]
-    return None
+    parts = segments(path)
+    in_folder = len(parts) == 5 and parts[0] == "packages" and parts[2:4] == INSTRUCTIONS_FOLDER
+    return parts[1] if in_folder and is_instruction(path) else None
 
 
 def is_skill(path):
@@ -206,10 +202,10 @@ def resolve(root, ref):
         return None
     if not isinstance(path, str):
         return None
-    s = segments(path)
-    if len(s) != 2 or s[0] != "packages" or s[1] in (".", ".."):
+    parts = segments(path)
+    if len(parts) != 2 or parts[0] != "packages" or parts[1] in (".", ".."):
         return None
-    return s[1] if (root / "packages" / s[1]).is_dir() else None
+    return parts[1] if (root / "packages" / parts[1]).is_dir() else None
 
 
 def format_ref(ref):
@@ -226,7 +222,7 @@ def check_yaml(root, files, results):
         try:
             for _ in yaml.safe_load_all(read_text(root / path)):
                 pass
-        except (yaml.YAMLError, UnicodeDecodeError) as error:
+        except UNREADABLE as error:
             results.fail(path, f"YAML doesn't parse: {one_line(error)}")
 
 
@@ -238,9 +234,14 @@ def check_budget(root, files, results):
             sources.setdefault(package, []).append(path)
     for manifest in filter(is_profile, files):
         name = segments(manifest)[1]
-        data = load_yaml(root, manifest)
-        if data is None:
+        try:
+            data = load_yaml(root, manifest)
+        except UNREADABLE:
             results.report.append(f"{name}: not counted, because {manifest} doesn't parse")
+            continue
+        if not isinstance(data, dict):
+            results.report.append(f"{name}: not counted, because {manifest} isn't a YAML mapping")
+            results.fail(manifest, "isn't a YAML mapping")
             continue
         entries = apm_dependencies(data)
         if entries is None:
@@ -274,11 +275,15 @@ def check_budget(root, files, results):
 def check_packages(root, files, results):
     """Fail on always-on text the budget wouldn't count."""
     for path in files:
-        s = segments(path)
-        if s[0] != "packages":
+        parts = segments(path)
+        if parts[0] != "packages":
             continue
-        if len(s) == 3 and s[2] == "apm.yml":
-            entries = apm_dependencies(load_yaml(root, path))
+        if len(parts) == 3 and parts[2] == "apm.yml":
+            try:
+                data = load_yaml(root, path)
+            except UNREADABLE:
+                continue
+            entries = apm_dependencies(data) if isinstance(data, dict) else []
             if entries is None:
                 results.fail(path, "dependencies.apm isn't a list")
             elif entries:
@@ -297,26 +302,34 @@ def check_frontmatter(root, files, results):
         if not (packaged or is_instruction(path)):
             continue
         try:
-            data = frontmatter(root, path)
+            data, duplicates = frontmatter(root, path)
         except NoFrontmatter as error:
             # An instruction with no frontmatter has no applyTo; only a
-            # packaged source needs a description.
+            # packaged source needs frontmatter.
             if packaged:
                 results.fail(path, str(error))
             continue
         except FrontmatterError as error:
+            # Whether it holds applyTo can't be told, so this fails anywhere.
             results.fail(path, str(error))
             continue
         except UnicodeDecodeError as error:
             results.fail(path, f"isn't UTF-8: {one_line(error)}")
             continue
-        if is_instruction(path) and "applyTo" in data:
+        if is_instruction(path) and isinstance(data, dict) and "applyTo" in data:
             results.fail(path, "has an applyTo key: scoped instructions aren't used (ADR 0003)")
         if not packaged:
             continue
+        if not isinstance(data, dict):
+            results.fail(path, "frontmatter isn't a mapping")
+            continue
+        if duplicates:
+            results.fail(path, f"duplicate frontmatter key '{duplicates[0]}'")
         description = data.get("description")
-        if not isinstance(description, str) or not description.strip():
+        if description is None or isinstance(description, str) and not description.strip():
             results.fail(path, "no description in its frontmatter")
+        elif not isinstance(description, str):
+            results.fail(path, "description isn't text")
         if is_skill(path):
             folder = segments(path)[-2]
             if data.get("name") != folder:
