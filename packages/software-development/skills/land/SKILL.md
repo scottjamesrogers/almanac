@@ -10,8 +10,8 @@ Land the pull request (PR) the user passes: check it, merge it on their say-so, 
 
 Read the PR: `gh pr view <x> --json state,isDraft,headRefOid,headRefName,baseRefName,closingIssuesReferences`. It's ready to land when it's open and not a draft, and:
 
-- **CI passed:** every check passes or is skipped (`gh pr checks <x> --json name,bucket`). A pending check hasn't passed. A PR with no checks has no CI to pass; say so when you ask.
-- **No review comment is unresolved:** every review thread is resolved, read with the query `issue-tracker` gives.
+- **CI passed:** every check passes or is skipped (`gh pr checks <x> --json name,bucket`). A pending check hasn't passed. "no checks reported" means the PR has no CI to pass, not that a check failed; say so when you ask.
+- **No review comment is open:** the PR has none of the open review comments `issue-tracker` defines.
 
 If it isn't ready, report what failed, point to `implement` for the PR, and stop.
 
@@ -25,7 +25,7 @@ Merge at the SHA the user confirmed: `gh pr merge <x> --squash --match-head-comm
 
 ## 4. Clean up
 
-Once `gh pr view <x> --json state` reads `MERGED`:
+Once `gh pr view <x> --json state` reads `MERGED`, work from the repository's main checkout, since a worktree can't remove itself:
 
 - **Local branch.** If a worktree holds it, remove the worktree (`git worktree remove <path>`); if the checkout is on it, switch to the base branch and `git pull --ff-only`. Then delete the branch (`git branch -D <branch>`) when its tip is the merged head SHA. A worktree with uncommitted changes, or a branch with commits that weren't merged, holds work that isn't in the merge: leave it and say so.
 - **Remote branch.** Run `git fetch --prune`. If `origin/<branch>` is still there, the host didn't delete it: `git push origin --delete <branch>`.

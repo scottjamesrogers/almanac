@@ -13,7 +13,7 @@ Fetch it from the project's issue tracker (load the `issue-tracker` skill) and s
 Ask one confirmation, naming each action and the branch:
 
 - for an issue: "implement #n, push `<branch>`, open a PR";
-- for a PR: "address N review comments and failing CI on #x, push to `<branch>`", naming only what the PR has. Its review comments are each unresolved review thread, and each comment on the PR that asks for a change and has no answer.
+- for a PR: "address N review comments and failing CI on #x, push to `<branch>`", naming only what the PR has. Its review comments are its open review comments, as `issue-tracker` defines them.
 
 Say in the same message whether the work runs in place or in a worktree (step 2). Once the user confirms, run to the end without further prompts.
 
@@ -43,14 +43,14 @@ Once done, commit your work to the branch.
 
 ## 4. Review loop
 
-Load the `code-review` skill to review the changes since the base branch, with the issue as the spec. Run both axes in sub-agents, each with a fresh context on every pass. Fix and commit every finding you agree with, then review again. Stop when a pass finds nothing more to fix, or after three passes.
+Load the `code-review` skill to review the changes since the base branch, with the issue as the spec, or for a PR that closes none, its body and review comments. Run both axes in sub-agents, each with a fresh context on every pass. Fix and commit every finding you agree with, then review again. Stop when a pass finds nothing more to fix, or after three passes.
 
 Note each finding you decline with its reason, and each left after the third pass. Without sub-agents, review inline, and say so in the PR body.
 
 ## 5. Hand over
 
-For an issue, push the branch and open a PR against the default branch, ready for review rather than a draft. Write its body with the `pr` skill; it closes the issue on merge (`Closes #n` on GitHub) and lists, under `## Review`, each declined and leftover finding with its reason.
+For an issue, push the branch and open a PR against the default branch, ready for review rather than a draft. Write its body with the `pr` skill; it closes the issue on merge (`Closes #n` on GitHub) and lists each declined and leftover finding with its reason.
 
-For a PR, push to its branch, add any declined and leftover findings to its body's `## Review`, and reply to each review comment with what changed or why not: on GitHub, a review thread through `gh api repos/{owner}/{repo}/pulls/<x>/comments/<id>/replies -f body=<reply>`, and any other comment with `gh pr comment`. Leave resolving threads to the user.
+For a PR, push to its branch, add any declined and leftover findings to its body, and reply to each review comment with what changed or why not: on GitHub, a review thread through `gh api repos/{owner}/{repo}/pulls/<x>/comments/<id>/replies -f body=<reply>`, with the id of the thread's first comment, and any other comment with `gh pr comment`. Leave resolving threads to the user.
 
-You're done when the PR is pushed with every comment answered, and you've given the user its link. Merging is the user's, with the `land` skill.
+You're done when, for an issue, its PR is open for review, or, for a PR, its branch is pushed and every review comment has a reply, and you've given the user the PR's link. Merging is the user's, with the `land` skill.
