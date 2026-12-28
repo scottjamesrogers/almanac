@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.3.0
+
+- `code-review`'s Spec sub-agent distinguishes findings that must be fixed from judgement calls (points that are optional or a matter of taste), as its Standards sub-agent already does.
+- `implement` reviews again only after fixing a material finding, one its reviewer doesn't call a judgement call, or a defect in agreed wording. Fixing judgement calls alone starts no new pass. It still fixes and commits every finding it agrees with, runs at most three passes on the whole diff in fresh sub-agents, and fixes what the third finds too.
+- `implement` lists in the pull request's body each declined finding with its reason, and each fix made after the last pass, which no pass reviewed, in place of the findings left after the third pass. Corrections to agreed wording and possible defects are listed as before.
+- The package's glossary defines **Material finding**.
+
 ## 5.2.0
 
 - `domain-modeling` checks each record as it's drafted, and any agreed wording (the text an issue's brief gives word for word), against six labelled defect tests. Wording has a defect if it states something untrue of the repository; contradicts the glossary or another record; uses a domain term the glossary or repository doesn't define, or defines differently; breaks its record's format; doesn't parse, or can be read two ways; or breaks a convention the text around it follows. Length is a defect only where a format sets a count.
