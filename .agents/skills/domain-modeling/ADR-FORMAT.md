@@ -9,7 +9,7 @@ Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 ```md
 # {Short title of the decision}
 
-{1-3 sentences: what's the context, what did we decide, and why.}
+{1–3 sentences: what was decided and why. Name no issues and don't recount the evidence: the ADR stands on its own.}
 ```
 
 That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why*, not in filling out sections.
@@ -38,6 +38,8 @@ All three of these must be true:
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
 If a decision is easy to reverse, skip it: you'll just reverse it. If it's not surprising, nobody will wonder why. If there was no real alternative, there's nothing to record beyond "we did the obvious thing."
+
+For a decision not to do something, read 'hard to reverse' as 'likely to be proposed again'. A negative ADR uses the ordinary template, titled as what isn't done.
 
 ### What qualifies
 
