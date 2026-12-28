@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for deepening opportunities, present a shortlist in chat, then hand whichever one you pick to align.
+description: Scan a codebase for deepening opportunities, shortlist them in chat, and get an issue for your pick so you can run align.
 disable-model-invocation: true
 ---
 
@@ -48,13 +48,11 @@ For each candidate, list:
 - **Benefits**: expected gains in locality, leverage or testing
 - **Recommendation strength**: one of `Strong`, `Worth exploring`, `Speculative`
 
-If there are candidates, end with a **Top recommendation**: which one you'd tackle first and why.
-
 **Use GLOSSARY.md vocabulary for the domain, and the `codebase-design` skill's vocabulary for the architecture.** If `GLOSSARY.md` defines "Order," talk about "the Order intake module," not "the FooBarHandler," and not "the Order service."
 
 **ADR conflicts**: if a candidate contradicts an existing or proposed ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Flag the conflict in the candidate's entry and explain why it's worth revisiting. Don't list every theoretical refactor an ADR forbids.
 
-If the shortlist is empty, say so. Otherwise, ask the user: "Which of these would you like to explore?"
+If the shortlist is empty, say so and stop. Otherwise, give a **Top recommendation** saying which candidate you'd tackle first and why, then ask: "Which of these would you like to explore?"
 
 ### 3. Hand over to `align`
 
