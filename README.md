@@ -38,7 +38,7 @@ version: 0.0.0
 targets: [claude, codex, copilot, opencode, pi]
 dependencies:
   apm:
-    - scottjamesrogers/almanac/packages/software-development#4.0.x
+    - scottjamesrogers/almanac/packages/software-development#5.0.x
 ```
 
 Then run `apm install`, and commit `apm.yml`, `apm.lock.yaml`, and the skill folders and `.gitignore` entry the install wrote. To check the install in CI, see [APM's quickstart](https://microsoft.github.io/apm/quickstart/).

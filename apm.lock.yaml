@@ -10,9 +10,9 @@ dependencies:
 - repo_url: scottjamesrogers/almanac
   name: almanac
   host: github.com
-  resolved_commit: f1dffc8f3b729ada5497b2fc93354b193a21b501
-  resolved_ref: software-development-v4.0.0
-  version: 4.0.0
+  resolved_commit: 4ff74c0621661835551b4d99a7ba7514dbd404c0
+  resolved_ref: software-development-v5.0.0
+  version: 5.0.0
   virtual_path: packages/software-development
   is_virtual: true
   package_type: skill_bundle
@@ -59,6 +59,10 @@ dependencies:
   - .agents/skills/issue-tracker/LICENSE
   - .agents/skills/issue-tracker/SKILL.md
   - .agents/skills/issue-tracker/agents/openai.yaml
+  - .agents/skills/land
+  - .agents/skills/land/LICENSE
+  - .agents/skills/land/SKILL.md
+  - .agents/skills/land/agents/openai.yaml
   - .agents/skills/pr
   - .agents/skills/pr/CREDITS.md
   - .agents/skills/pr/LICENSE
@@ -116,6 +120,10 @@ dependencies:
   - .claude/skills/issue-tracker/LICENSE
   - .claude/skills/issue-tracker/SKILL.md
   - .claude/skills/issue-tracker/agents/openai.yaml
+  - .claude/skills/land
+  - .claude/skills/land/LICENSE
+  - .claude/skills/land/SKILL.md
+  - .claude/skills/land/agents/openai.yaml
   - .claude/skills/pr
   - .claude/skills/pr/CREDITS.md
   - .claude/skills/pr/LICENSE
@@ -156,15 +164,18 @@ dependencies:
     .agents/skills/grilling/SKILL.md: sha256:ea4aec5aae52223978d04d221b98ec2cadd762fa41e4ba432cbe523250315d6e
     .agents/skills/grilling/agents/openai.yaml: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
     .agents/skills/implement/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-    .agents/skills/implement/SKILL.md: sha256:1fb669f97de1a11e320a85efb1bb5a12bec251741422af88bec9d6cd4a9ea168
-    .agents/skills/implement/agents/openai.yaml: sha256:8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc
+    .agents/skills/implement/SKILL.md: sha256:74e348c31ec5de065d0d6424257e2831679f45bd20b813a287e985599b5bdc1e
+    .agents/skills/implement/agents/openai.yaml: sha256:709cd40970dd2e8480dac34c01673b791967034a7bfc7b1fc142620a33f5b303
     .agents/skills/improve-codebase-architecture/HTML-REPORT.md: sha256:deb066baae18bfb513f42895e3a805e3937720cb7966b4f41923055f69abc6b4
     .agents/skills/improve-codebase-architecture/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .agents/skills/improve-codebase-architecture/SKILL.md: sha256:db612d57b40593712ef9f61a42dfa6ebba394d5b50d0b755be294e6d5d55f1a6
     .agents/skills/improve-codebase-architecture/agents/openai.yaml: sha256:808ddd5427c6c7dc2c9030cdcd172efe80eea9db4817965f84a91b38a9176d0d
     .agents/skills/issue-tracker/LICENSE: sha256:87e3eb59c3c6ea3d3243fc4c08519067910827b055fb874f5186d576751c5890
-    .agents/skills/issue-tracker/SKILL.md: sha256:533d9a0406da10da8a6311ea4c4b4ab64688c6e6deab6947cc9cab82649e6f97
+    .agents/skills/issue-tracker/SKILL.md: sha256:1b81a01db9ecfecaca782eda989e33b36765c3b64c2082655f3ec8a530ccf873
     .agents/skills/issue-tracker/agents/openai.yaml: sha256:c69bf8d4a739b6fae2aed23ada0ee6baff28531e0f96093bef1c6164d338faa6
+    .agents/skills/land/LICENSE: sha256:87e3eb59c3c6ea3d3243fc4c08519067910827b055fb874f5186d576751c5890
+    .agents/skills/land/SKILL.md: sha256:931bebe26ea7fc17932f3a3df16e988dd90fd6abd279681c1a10492c84dfc1fb
+    .agents/skills/land/agents/openai.yaml: sha256:846089df999c22ad64475fa9bb7ff2cedac20d3c750d69978e2ea50401ba75be
     .agents/skills/pr/CREDITS.md: sha256:a7a087127665d7298a72280ef6e19c41ad8404523712a788c8dc3ab414bc2497
     .agents/skills/pr/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .agents/skills/pr/SKILL.md: sha256:ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd
@@ -201,15 +212,18 @@ dependencies:
     .claude/skills/grilling/SKILL.md: sha256:ea4aec5aae52223978d04d221b98ec2cadd762fa41e4ba432cbe523250315d6e
     .claude/skills/grilling/agents/openai.yaml: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
     .claude/skills/implement/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
-    .claude/skills/implement/SKILL.md: sha256:1fb669f97de1a11e320a85efb1bb5a12bec251741422af88bec9d6cd4a9ea168
-    .claude/skills/implement/agents/openai.yaml: sha256:8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc
+    .claude/skills/implement/SKILL.md: sha256:74e348c31ec5de065d0d6424257e2831679f45bd20b813a287e985599b5bdc1e
+    .claude/skills/implement/agents/openai.yaml: sha256:709cd40970dd2e8480dac34c01673b791967034a7bfc7b1fc142620a33f5b303
     .claude/skills/improve-codebase-architecture/HTML-REPORT.md: sha256:deb066baae18bfb513f42895e3a805e3937720cb7966b4f41923055f69abc6b4
     .claude/skills/improve-codebase-architecture/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .claude/skills/improve-codebase-architecture/SKILL.md: sha256:db612d57b40593712ef9f61a42dfa6ebba394d5b50d0b755be294e6d5d55f1a6
     .claude/skills/improve-codebase-architecture/agents/openai.yaml: sha256:808ddd5427c6c7dc2c9030cdcd172efe80eea9db4817965f84a91b38a9176d0d
     .claude/skills/issue-tracker/LICENSE: sha256:87e3eb59c3c6ea3d3243fc4c08519067910827b055fb874f5186d576751c5890
-    .claude/skills/issue-tracker/SKILL.md: sha256:533d9a0406da10da8a6311ea4c4b4ab64688c6e6deab6947cc9cab82649e6f97
+    .claude/skills/issue-tracker/SKILL.md: sha256:1b81a01db9ecfecaca782eda989e33b36765c3b64c2082655f3ec8a530ccf873
     .claude/skills/issue-tracker/agents/openai.yaml: sha256:c69bf8d4a739b6fae2aed23ada0ee6baff28531e0f96093bef1c6164d338faa6
+    .claude/skills/land/LICENSE: sha256:87e3eb59c3c6ea3d3243fc4c08519067910827b055fb874f5186d576751c5890
+    .claude/skills/land/SKILL.md: sha256:931bebe26ea7fc17932f3a3df16e988dd90fd6abd279681c1a10492c84dfc1fb
+    .claude/skills/land/agents/openai.yaml: sha256:846089df999c22ad64475fa9bb7ff2cedac20d3c750d69978e2ea50401ba75be
     .claude/skills/pr/CREDITS.md: sha256:a7a087127665d7298a72280ef6e19c41ad8404523712a788c8dc3ab414bc2497
     .claude/skills/pr/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .claude/skills/pr/SKILL.md: sha256:ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd
@@ -222,15 +236,18 @@ dependencies:
     .claude/skills/triage/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .claude/skills/triage/SKILL.md: sha256:b825f9604c747deb03a31253e010d117f723c43074cf73c40f5fa73165c4ad12
     .claude/skills/triage/agents/openai.yaml: sha256:91038181cb4929aa7612c806f4d2123d89dbef4ac37f811b8a5a9be4412b42aa
-  content_hash: sha256:09c966eaaa5f3bdf8a3271073e1df97390ce77241da832cf30fd623c1124e016
-  constraint: 4.0.x
-  resolved_tag: software-development-v4.0.0
-  resolved_at: '2026-12-28T11:16:36+00:00'
+  content_hash: sha256:4d675ceb9c2d74955bf146ec76696ee2a889bf76f357f30e7f1fad85b8acc3ba
+  constraint: 5.0.x
+  resolved_tag: software-development-v5.0.0
+  resolved_at: '2026-12-28T11:37:43+00:00'
   carried_licenses:
   - path: LICENSE
     source: LICENSE
     hash: sha256:87e3eb59c3c6ea3d3243fc4c08519067910827b055fb874f5186d576751c5890
   - path: skills/issue-tracker/LICENSE
+    source: LICENSE
+    hash: sha256:87e3eb59c3c6ea3d3243fc4c08519067910827b055fb874f5186d576751c5890
+  - path: skills/land/LICENSE
     source: LICENSE
     hash: sha256:87e3eb59c3c6ea3d3243fc4c08519067910827b055fb874f5186d576751c5890
 deployments:
@@ -521,7 +538,7 @@ deployments:
   owners:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
-  content_hash: sha256:1fb669f97de1a11e320a85efb1bb5a12bec251741422af88bec9d6cd4a9ea168
+  content_hash: sha256:74e348c31ec5de065d0d6424257e2831679f45bd20b813a287e985599b5bdc1e
 - kind: project-relative
   target: claude
   value: .claude/skills/implement/agents/openai.yaml
@@ -530,7 +547,7 @@ deployments:
   owners:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
-  content_hash: sha256:8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc
+  content_hash: sha256:709cd40970dd2e8480dac34c01673b791967034a7bfc7b1fc142620a33f5b303
 - kind: project-relative
   target: claude
   value: .claude/skills/improve-codebase-architecture
@@ -602,7 +619,7 @@ deployments:
   owners:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
-  content_hash: sha256:533d9a0406da10da8a6311ea4c4b4ab64688c6e6deab6947cc9cab82649e6f97
+  content_hash: sha256:1b81a01db9ecfecaca782eda989e33b36765c3b64c2082655f3ec8a530ccf873
 - kind: project-relative
   target: claude
   value: .claude/skills/issue-tracker/agents/openai.yaml
@@ -612,6 +629,42 @@ deployments:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
   content_hash: sha256:c69bf8d4a739b6fae2aed23ada0ee6baff28531e0f96093bef1c6164d338faa6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/land
+  runtime: null
+  scope: project
+  owners:
+  - scottjamesrogers/almanac/packages/software-development
+  active_owner: scottjamesrogers/almanac/packages/software-development
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/land/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - scottjamesrogers/almanac/packages/software-development
+  active_owner: scottjamesrogers/almanac/packages/software-development
+  content_hash: sha256:87e3eb59c3c6ea3d3243fc4c08519067910827b055fb874f5186d576751c5890
+- kind: project-relative
+  target: claude
+  value: .claude/skills/land/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - scottjamesrogers/almanac/packages/software-development
+  active_owner: scottjamesrogers/almanac/packages/software-development
+  content_hash: sha256:931bebe26ea7fc17932f3a3df16e988dd90fd6abd279681c1a10492c84dfc1fb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/land/agents/openai.yaml
+  runtime: null
+  scope: project
+  owners:
+  - scottjamesrogers/almanac/packages/software-development
+  active_owner: scottjamesrogers/almanac/packages/software-development
+  content_hash: sha256:846089df999c22ad64475fa9bb7ff2cedac20d3c750d69978e2ea50401ba75be
 - kind: project-relative
   target: claude
   value: .claude/skills/pr
@@ -1034,7 +1087,7 @@ deployments:
   owners:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
-  content_hash: sha256:1fb669f97de1a11e320a85efb1bb5a12bec251741422af88bec9d6cd4a9ea168
+  content_hash: sha256:74e348c31ec5de065d0d6424257e2831679f45bd20b813a287e985599b5bdc1e
 - kind: project-relative
   target: codex
   value: .agents/skills/implement/agents/openai.yaml
@@ -1043,7 +1096,7 @@ deployments:
   owners:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
-  content_hash: sha256:8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc
+  content_hash: sha256:709cd40970dd2e8480dac34c01673b791967034a7bfc7b1fc142620a33f5b303
 - kind: project-relative
   target: codex
   value: .agents/skills/improve-codebase-architecture
@@ -1115,7 +1168,7 @@ deployments:
   owners:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
-  content_hash: sha256:533d9a0406da10da8a6311ea4c4b4ab64688c6e6deab6947cc9cab82649e6f97
+  content_hash: sha256:1b81a01db9ecfecaca782eda989e33b36765c3b64c2082655f3ec8a530ccf873
 - kind: project-relative
   target: codex
   value: .agents/skills/issue-tracker/agents/openai.yaml
@@ -1125,6 +1178,42 @@ deployments:
   - scottjamesrogers/almanac/packages/software-development
   active_owner: scottjamesrogers/almanac/packages/software-development
   content_hash: sha256:c69bf8d4a739b6fae2aed23ada0ee6baff28531e0f96093bef1c6164d338faa6
+- kind: project-relative
+  target: codex
+  value: .agents/skills/land
+  runtime: null
+  scope: project
+  owners:
+  - scottjamesrogers/almanac/packages/software-development
+  active_owner: scottjamesrogers/almanac/packages/software-development
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/land/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - scottjamesrogers/almanac/packages/software-development
+  active_owner: scottjamesrogers/almanac/packages/software-development
+  content_hash: sha256:87e3eb59c3c6ea3d3243fc4c08519067910827b055fb874f5186d576751c5890
+- kind: project-relative
+  target: codex
+  value: .agents/skills/land/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - scottjamesrogers/almanac/packages/software-development
+  active_owner: scottjamesrogers/almanac/packages/software-development
+  content_hash: sha256:931bebe26ea7fc17932f3a3df16e988dd90fd6abd279681c1a10492c84dfc1fb
+- kind: project-relative
+  target: codex
+  value: .agents/skills/land/agents/openai.yaml
+  runtime: null
+  scope: project
+  owners:
+  - scottjamesrogers/almanac/packages/software-development
+  active_owner: scottjamesrogers/almanac/packages/software-development
+  content_hash: sha256:846089df999c22ad64475fa9bb7ff2cedac20d3c750d69978e2ea50401ba75be
 - kind: project-relative
   target: codex
   value: .agents/skills/pr
