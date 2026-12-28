@@ -18,7 +18,7 @@ Read its body, comments, labels and links, and its parent and children if it has
 
 ## Who decides
 
-In `grilling`'s terms, the user's decisions are intent, scope, direction and taste: what the work is for, what's in and out, what callers see, how much risk to accept, and choices of style. Put only those to the user. Technical design is yours to settle and report, as the implementation approach in step 5.
+In `grilling`'s terms, the user's decisions are intent, scope, direction and taste: what the work is for, what's in and out, what callers see, how much risk to accept, and choices of style. Put only those to the user. Technical design is yours to settle and report, as the implementation approach in step 5, and so is fixing a defect in a draft of the brief's agreed wording, by the defect tests in `domain-modeling`.
 
 Every option you put to the user says what it costs (size, new dependencies, permissions) and whether it can be undone.
 
