@@ -189,6 +189,13 @@ def is_skill(path):
     return segments(path)[-1] == "SKILL.md"
 
 
+def readme_package(path):
+    """The package whose README this is, at the package's root, or None."""
+    parts = segments(path)
+    at_root = len(parts) == 3 and parts[0] == "packages" and parts[2] == "README.md"
+    return parts[1] if at_root else None
+
+
 def resolve(ref, packages):
     """The name of the package in this checkout that a dependency entry names,
     or None. `packages` holds the names of the packages with files the checks
@@ -347,12 +354,13 @@ def check_readmes(root, files, results):
     package's user-invoked skills."""
     readmes = {}
     for path in files:
-        parts = segments(path)
-        if parts[0] == "packages" and len(parts) == 3 and parts[2] == "README.md":
-            try:
-                readmes[parts[1]] = (path, read_text(root / path))
-            except UnicodeDecodeError as error:
-                results.fail(path, f"isn't UTF-8: {one_line(error)}")
+        package = readme_package(path)
+        if package is None:
+            continue
+        try:
+            readmes[package] = (path, read_text(root / path))
+        except UnicodeDecodeError as error:
+            results.fail(path, f"isn't UTF-8: {one_line(error)}")
     for path in files:
         parts = segments(path)
         if parts[0] != "packages" or not is_skill(path) or parts[1] not in readmes:
@@ -363,9 +371,10 @@ def check_readmes(root, files, results):
             continue  # The frontmatter check reports it.
         if not isinstance(data, dict) or data.get("disable-model-invocation") is not True:
             continue
+        name = parts[-2]
         readme, text = readmes[parts[1]]
-        if f"`{parts[-2]}`" not in text:
-            results.fail(readme, f"doesn't name the user-invoked skill `{parts[-2]}` in backticks")
+        if f"`{name}`" not in text:
+            results.fail(readme, f"doesn't name the user-invoked skill `{name}` in backticks")
 
 
 def main(argv=None):

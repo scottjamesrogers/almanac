@@ -4,7 +4,7 @@ The workflow these skills follow isn't novel: its upstream is `mattpocock/skills
 
 Whether it fits your project comes down to two things:
 
-- **The issue tracker** can be GitHub Issues, or Linear, whose statuses map onto the package's states, or another tracker once you replace `issue-tracker` (below).
+- **The issue tracker** can be GitHub Issues; Linear, whose statuses map onto the package's states; or another tracker, through the fallbacks `issue-tracker` gives where a tracker lacks a feature. For states or wording of your own, replace `issue-tracker` (below).
 - **Pull requests must be on GitHub.** `implement` on a pull request, and `land`, use the GitHub command-line tool, and `land` confirms an issue closed only on GitHub Issues.
 
 ## The skills you start
@@ -26,7 +26,7 @@ An issue's states, and how each shows on the tracker, are defined in [`issue-tra
 
 ## Another tracker or state model
 
-To use another tracker, or states and wording of your own:
+If `issue-tracker`'s conventions don't suit your tracker, or you want states and wording of your own:
 
 1. Install the package with a [`skills:`](https://microsoft.github.io/apm/reference/manifest-schema/#412-object-form) list that leaves out `issue-tracker`.
 2. Add a project skill named `issue-tracker` that covers what the other skills ask of it, using the package's [`issue-tracker`](skills/issue-tracker/SKILL.md) as the reference.

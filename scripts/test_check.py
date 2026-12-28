@@ -32,8 +32,12 @@ def profile(*refs):
     return f"name: p\nversion: 0.0.0\ndependencies:\n  apm:\n{lines}"
 
 
-def skill(name, description="Does a thing."):
-    return f"---\nname: {name}\ndescription: {description}\n---\n\n# {name}\n"
+def skill(name, description="Does a thing.", extra=""):
+    return f"---\nname: {name}\ndescription: {description}\n{extra}---\n\n# {name}\n"
+
+
+def user_invoked(name):
+    return skill(name, extra="disable-model-invocation: true\n")
 
 
 class Repo:
@@ -364,8 +368,7 @@ class Frontmatter(CheckTestCase):
 
     def test_a_disable_model_invocation_that_is_not_a_boolean_fails(self):
         self.assertFails(
-            base(**{SKILL: "---\nname: grilling\ndescription: Grills.\n"
-                           "disable-model-invocation: \"true\"\n---\n"}),
+            base(**{SKILL: skill("grilling", extra="disable-model-invocation: \"true\"\n")}),
             SKILL, "disable-model-invocation isn't true or false",
         )
 
@@ -425,11 +428,6 @@ class NoApplyTo(CheckTestCase):
 README = "packages/dev/README.md"
 
 
-def user_invoked(name):
-    return (f"---\nname: {name}\ndescription: Does a thing.\n"
-            f"disable-model-invocation: true\n---\n\n# {name}\n")
-
-
 class PackageReadme(CheckTestCase):
     def test_a_user_invoked_skill_the_readme_does_not_name_fails(self):
         self.assertFails(
@@ -479,7 +477,7 @@ class PackageReadme(CheckTestCase):
     def test_a_readme_that_is_not_utf8_fails(self):
         self.assertFails(
             base(**{
-                README: "# dev\n\nRun `land` \u2014 caf\u00e9.\n".encode("latin-1", "replace"),
+                README: b"# dev\n\nRun `land`. \xff\n",
                 "packages/dev/skills/land/SKILL.md": user_invoked("land"),
             }),
             README, "isn't UTF-8",
