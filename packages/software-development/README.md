@@ -14,7 +14,7 @@ Whether it fits your project comes down to two things:
 | Decide what to work on next | `triage` | Only the links, closures and comments you confirm |
 | Find refactors worth doing | `improve-codebase-architecture` | An issue is opened or named for the one you pick, for you to `align` |
 | Agree what an issue delivers | `align` | It becomes ready, is split into child issues, or is closed |
-| Build it | `implement` on the issue | A linked branch, then a pull request |
+| Build it | `implement` on the issue | A linked branch, then a pull request, and a comment for any correction to its agreed wording |
 | Deal with review comments or failing CI | `implement` on the pull request | The pull request is updated |
 | Merge it | `land` | Done |
 

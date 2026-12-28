@@ -85,13 +85,13 @@ Done when the issue is one slice, or the user has approved the split and every c
 
 Design the **implementation approach**: the overall implementation, or two or three designed independently (`codebase-design`'s design-it-twice pattern), at a grain the user can decide on: whole approaches, never "a list or a stack". For each, give its trade-offs and compromises, its cost and reversibility, any departure from what alignment agreed, and the seams it will be tested at. Say which you recommend and why. For a Bug, the approach may be "diagnose with `diagnosing-bugs`, then fix behind a regression test". If the approach won't fit one session, go back to step 4.
 
-**Adversarial pass.** Give a sub-agent with a fresh context only the approach, the issue and the repository. It checks the approach against documented contracts, ADRs (negative ones included, and those in open issues), the project's instructions and the environment facts, and looks for a cheaper option that meets the intent and for anything that contradicts what alignment agreed. Without sub-agents, make the pass yourself and say so. It runs on every approach, and on a small issue it's a small pass. Revise the approach for what you can resolve; its findings inform the user rather than debate you.
+**Adversarial pass.** Give a sub-agent with a fresh context only the approach, the issue and the repository. It checks the approach against documented contracts, ADRs (negative ones included, and those in open issues), the project's instructions and the environment facts, and looks for a cheaper option that meets the intent and for anything that contradicts what alignment agreed. It also checks each draft the brief will give word for word against the defect tests in `domain-modeling`. Without sub-agents, make the pass yourself and say so. It runs on every approach, and on a small issue it's a small pass. Revise the approach for what you can resolve, and fix each defect it finds in a draft; its findings inform the user rather than debate you.
 
-Record the approach and the pass's findings as a comment on the issue. Ask the user to sign it off only when at least one of these holds:
+Record the approach and the pass's findings as a comment on the issue, listing each fix to a draft with its old and new text. Ask the user to sign it off only when at least one of these holds:
 
 - there's more than one viable approach;
 - a one-way door: permissions or consent, a public contract after release, destructive writes, a new dependency;
-- it departs from what alignment agreed;
+- it departs from what alignment agreed, which a fix to a defect in a draft doesn't;
 - its cost is out of proportion to the intent;
 - the adversarial pass found something you couldn't resolve.
 
@@ -135,6 +135,8 @@ Write it to these principles:
 - **Behaviour, not procedure.** Say what the system should do, not how to implement it: "The `SkillConfig` type accepts an optional `schedule` field of type `CronExpression`", not "Open src/types/skill.ts and add a field on line 42".
 - **Criteria that can each be tested.** The implementing agent needs to know when it's done. Every criterion is concrete and can be verified on its own.
 - **Explicit scope.** The out-of-scope section keeps the agent from gold-plating or assuming adjacent work.
+
+Check the text the Decision and Acceptance give word for word against the defect tests in `domain-modeling`, and fix each defect: the adversarial pass ran before they were written.
 
 Done when the body is the brief and nothing it relies on is only in a comment.
 
