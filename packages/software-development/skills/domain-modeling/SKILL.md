@@ -67,16 +67,16 @@ When the user states how something works, check whether the code agrees. If you 
 
 ### Check for defects
 
-Check each record as you draft it, and any agreed wording (the text an issue's brief gives word for word), against these tests. It has a defect if it:
+Check each record (a glossary term, ADR or project-instruction line) as you draft it, and any agreed wording (the text an issue's brief gives word for word), against these tests. It has a defect if it:
 
-1. states something untrue of the repository;
-2. contradicts the glossary or another record;
-3. uses a domain term the glossary or repository doesn't define, or defines differently;
-4. breaks its record's format;
-5. doesn't parse, or can be read two ways;
-6. breaks a convention the text around it follows.
+1. **Untrue**: states something untrue of the repository;
+2. **Contradiction**: contradicts the glossary or another record;
+3. **Undefined term**: uses a domain term the glossary or repository doesn't define, or defines differently;
+4. **Format**: breaks its record's format;
+5. **Ambiguous**: doesn't parse, or can be read two ways;
+6. **Convention**: breaks a convention the text around it follows.
 
-Length is a defect only where the record's format sets a count, such as a glossary definition's "One or two sentences max". A finding that fails no test isn't a defect: it's a choice, already made or still open, or taste. Fix a defect in a draft as you record it.
+Length is a defect only where the record's format sets a count, such as a glossary definition's "One or two sentences max". A finding that fails no test isn't a defect: it's a choice, already made or still open, or taste. Name a defect by its test's label. Fix a defect in a draft as you record it.
 
 ### Record terms inline
 
