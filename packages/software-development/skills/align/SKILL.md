@@ -1,6 +1,6 @@
 ---
 name: align
-description: Align one issue into a brief an agent can implement unattended - value first, then environment facts, intent and scope, a split check and an implementation approach - and mark it ready.
+description: Align one issue into a brief an agent can implement unattended, and mark it ready.
 disable-model-invocation: true
 ---
 
@@ -77,7 +77,7 @@ Give each slice its **blocking edges**: the other slices that must complete befo
 
 Present the breakdown as a numbered list, each slice with its title, what blocks it, and the end-to-end behaviour it makes work. Ask whether the granularity is right, whether each blocking edge genuinely gates its slice, and whether any slices should merge or split. Iterate until the user approves it.
 
-Then the original becomes a parent: rewrite its body as a brief holding the shared value and intent, with its children listed. Open each slice as a child issue, blockers first, with blocked-by links and the parent link (`issue-tracker`). Its body states what it delivers, and carries the glossary terms, ADRs and project-instruction lines whose change it holds. Each child gets its own design phase when it's taken: aligning it then starts at step 5, with value and intent from the parent. A parent gets a category but no ready label, and alignment of the parent ends here.
+Then the original becomes a parent: rewrite its body as a brief holding the shared value and intent, with its children listed. Open each slice as a child issue, blockers first, with blocked-by links and the parent link (`issue-tracker`). Its body states what it delivers, and carries the glossary terms, ADRs and project-instruction lines whose change it holds. Each child gets its own design phase when it's taken: aligning it then starts at step 2, taking value and intent from the parent. A parent gets a category but no ready label, and alignment of the parent ends here.
 
 Done when the issue is one slice, or the user has approved the split and every child is open with its links.
 
@@ -133,7 +133,7 @@ Write it to these principles:
 
 - **Durability over precision.** The issue may wait days or weeks while the codebase changes. Describe interfaces, types and behavioural contracts, and name the types, function signatures or config shapes to look for. Leave out file paths and line numbers, which go stale, and don't assume the current structure will stay. Exception: if a spike produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a spike. Trim it to the decision-rich parts.
 - **Behaviour, not procedure.** Say what the system should do, not how to implement it: "The `SkillConfig` type accepts an optional `schedule` field of type `CronExpression`", not "Open src/types/skill.ts and add a field on line 42".
-- **Criteria that can each be tested.** The implementing agent needs to know when it's done: "Descriptions over 1024 characters are cut at the last word boundary", not "Truncation works correctly".
+- **Criteria that can each be tested.** The implementing agent needs to know when it's done. Every criterion is concrete and can be verified on its own.
 - **Explicit scope.** The out-of-scope section keeps the agent from gold-plating or assuming adjacent work.
 
 Done when the body is the brief and nothing it relies on is only in a comment.
@@ -141,6 +141,8 @@ Done when the body is the brief and nothing it relies on is only in a comment.
 ### 7. Category and the ready label
 
 Set the issue's category and apply the ready label, as `issue-tracker` describes.
+
+Done when the issue carries both.
 
 ## Recording
 

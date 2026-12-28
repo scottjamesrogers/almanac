@@ -10,7 +10,7 @@ Review the open issues on the project's issue tracker and work out the order to 
 
 Triage covers every open issue, or a subset the user names, such as a label, a parent and its children, or a list. Resolve a bare `#42` on the project's issue tracker. Given a single issue to refine, say that's alignment and name the `align` skill, then stop.
 
-Triage is aligning: write nothing to the repository or its working copy, and record on the issue tracker (the `issue-tracker` skill says what that allows). Find facts within that boundary, and hold any sub-agent that finds them to it; a fact that needs new code is a spike.
+Triage keeps aligning's boundary: write nothing to the repository or its working copy, and record on the issue tracker (the `issue-tracker` skill says what that allows). Find facts within that boundary, and hold any sub-agent that finds them to it; a fact that needs new code is a spike.
 
 ## Read
 
@@ -29,7 +29,7 @@ Present one report, one line per item, with counts:
 - **Work in progress:** linked branches and pull requests, flagging stale ones, with how long since their last activity.
 - **Parents:** related issues worth grouping under a parent, existing or proposed.
 
-Priority is never stored: it's worked out again on each run.
+Work priority out afresh on each run, rather than storing it.
 
 ## Write
 
