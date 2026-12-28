@@ -1,6 +1,6 @@
 # almanac
 
-The language of the agent context this repository versions and delivers: how packages are built, released and provisioned, and anything that applies to more than one package. A package's own terms are in its glossary, listed in [GLOSSARY-MAP.md](./GLOSSARY-MAP.md).
+The language of the agent context this repository versions and delivers: almanac's own context. [GLOSSARY-MAP.md](./GLOSSARY-MAP.md) lists the glossary of each package that has terms of its own.
 
 ## Language
 

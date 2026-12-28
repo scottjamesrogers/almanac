@@ -1,6 +1,6 @@
 # software-development
 
-The language of how the `software-development` skills take a piece of work through the issue tracker, from aligning it to landing its change.
+The language of the `software-development` skills: how they align, build, review and triage work kept on a project's issue tracker.
 
 ## Language
 
