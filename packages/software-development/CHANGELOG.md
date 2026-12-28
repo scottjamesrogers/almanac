@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.0.2
+
+- The package's own decisions and vocabulary are recorded in its `docs/adr/` and `GLOSSARY.md`. No skill changed.
+
 ## 5.0.1
 
 - `PROVENANCE.md` defines each kind of skill (adapted, composed or own) alongside what moving the pin involves for it, and says that `diagnosing-bugs` and `pr` are adapted with no edits.
