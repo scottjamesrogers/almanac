@@ -2,7 +2,7 @@
 
 ## 5.0.1
 
-- `PROVENANCE.md` says what each kind of skill is, adapted, composed or own, before what moving the pin involves for it, and that `diagnosing-bugs` and `pr` are adapted with no edits.
+- `PROVENANCE.md` says what each kind of skill is (adapted, composed or own) before what moving the pin involves for it, and that `diagnosing-bugs` and `pr` are adapted with no edits.
 
 ## 5.0.0
 
