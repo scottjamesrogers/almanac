@@ -26,13 +26,16 @@ Before moving the pin, treat each skill below by its kind (ADR 0005):
 | `implement` | adapted | `skills/engineering/implement/` |
 | `improve-codebase-architecture` | adapted | `skills/engineering/improve-codebase-architecture/` |
 | `issue-tracker` | own | — |
+| `land` | own | — |
 | `pr` | adapted | `skills/engineering/pr/` |
 | `tdd` | adapted | `skills/engineering/tdd/` |
 | `triage` | composed | `skills/engineering/triage/` |
 
-`diagnosing-bugs`, `pr` and the `agents/openai.yaml` of every adapted skill except `improve-codebase-architecture` are unchanged from upstream.
+`diagnosing-bugs`, `pr` and the `agents/openai.yaml` of every adapted skill except `implement` and `improve-codebase-architecture` are unchanged from upstream.
 
 `issue-tracker` replaces upstream's `setup-matt-pocock-skills` and the per-repository files that skill writes. Its rules for closing a rejection are a trimmed `skills/engineering/triage/OUT-OF-SCOPE.md`, rewritten around the issue tracker; it stays own, so nothing is reviewed for it on a pin move.
+
+`land` has no upstream source: it merges a reviewed pull request and cleans up after it, which upstream leaves to the user.
 
 ## Composed skills
 
@@ -58,5 +61,6 @@ Reviews the backlog in place of upstream's per-issue state machine. It takes fro
 5. **Alignment writes nothing to the repository.** While aligning, the agent writes nothing to the repository or its working copy, and records on the issue tracker; reading, commands that leave the repository as it was, and files outside it are allowed. A proposal for tracker changes carries only tracker changes, and a repository change gets an issue of its own. A fact that needs new code is a spike: one question, a time box and the user's say-so, run in a detached worktree beside the repository and removed once its answer is a comment on the issue. `issue-tracker`, which has no upstream, states all of this; each alignment skill states the boundary where it acts and points there, and one that dispatches sub-agents to find facts holds them to it. `grilling` doesn't state it, since it is used outside software work. (`improve-codebase-architecture`; and `issue-tracker`)
 6. **A loading skill may settle decisions.** `grilling` puts every decision to the user unless a skill that loads it says which decisions are the agent's to settle and report instead. (`grilling`)
 7. **Negative ADRs, and ADRs that stand on their own.** For a decision not to do something, "hard to reverse" in the bar for an ADR reads as "likely to be proposed again"; such an ADR uses the ordinary template, titled as what isn't done. The template's body states what was decided and why, names no issues and doesn't recount the evidence. (`domain-modeling`, in "Offer ADRs sparingly" and its `ADR-FORMAT.md`)
-8. **Project-instruction lines are recorded like glossary terms and ADRs.** While aligning, `domain-modeling` records a line for the project's instructions word for word under `### Project instructions` in the issue's Domain notes, with the file and section it goes into; while implementing, it's written there. `implement` writes those recorded on the ticket or its spec with the change. (`domain-modeling`, `implement`)
+8. **Project-instruction lines are recorded like glossary terms and ADRs.** While aligning, `domain-modeling` records a line for the project's instructions word for word under `### Project instructions` in the issue's Domain notes, with the file and section it goes into; while implementing, it's written there. `implement` writes those recorded on the issue with the change. (`domain-modeling`, `implement`)
 9. **Architecture hands over to `align`.** Once the user picks a candidate, `improve-codebase-architecture` opens or names an issue for it, with its card as context, and hands it to `align`, in place of its grilling loop. Its offer of an ADR for a rejected candidate stays. (`improve-codebase-architecture`, including its description and `agents/openai.yaml`)
+10. **`implement` runs from a linked branch to a pull request.** It takes a ready issue or a pull request, not "a spec or tickets", and treats an issue whose linked pull request is open as that pull request. It starts with one confirmation naming each action, then a branch linked to the issue, in place or in a worktree by what's visible. It loads `diagnosing-bugs` for a Bug. It ends with a review loop of `code-review` in fresh sub-agents, up to three passes, then a push and a ready-for-review pull request with the `pr` body; for a pull request, a push to its branch and a reply to each review comment. Its middle, from loading `tdd` to the full test suite, keeps upstream's wording. (`implement`, including its description and `agents/openai.yaml`)

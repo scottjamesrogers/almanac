@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.0.0
+
+- `implement` takes a ready issue or a pull request, in place of a spec or tickets. Given an issue whose linked pull request is open, it works on that pull request and never opens a second branch.
+- `implement` asks one confirmation at the start, naming each action ("implement #n, push `<branch>`, open a PR", or "address N review comments and failing CI on #x, push to `<branch>`"), then runs without further prompts.
+- `implement` builds an issue on a new branch linked to it, `<n>-<slug>` from the default branch: in place when the checkout is clean and on the default branch, otherwise in a worktree at `../<repo>-<n>`, which it says, and always in a worktree when the project's instructions or the user say so. It never stashes or switches away from work that isn't its own.
+- `implement` loads `diagnosing-bugs` for a Bug.
+- `implement` reviews with both axes of `code-review` in fresh sub-agents, fixes and commits every finding it agrees with, and reviews again, until a pass finds nothing more to fix or after three passes.
+- `implement` now pushes. For an issue, it opens a ready-for-review pull request with the `pr` body, closing the issue on merge and listing declined and leftover review findings with their reasons. For a pull request, it pushes to its branch and replies to each review comment with what changed or why not, leaving resolving threads to the user.
+- Add `land`, user-invoked, which merges a pull request whose CI passed and whose review threads are all resolved. It asks once, naming the pull request, the method and the full head SHA, merges at that SHA with the project's method or squash, deletes the local branch and any remote branch the host left, and confirms the issue closed.
+- `issue-tracker` gives the query for a pull request's review threads and whether each is resolved.
+
 ## 4.0.0
 
 - Add `align`, user-invoked, which aligns one issue, a parent included, into a brief. In order: value, asked alone; the environment facts the design depends on; intent and scope with the user; a split into a parent and child slices where the issue holds more than one; an implementation approach, checked by an adversarial pass and put to the user for sign-off only when a fixed list of triggers applies; the issue's body rewritten in place as the brief (Problem, Decision, Acceptance, Out of scope, Domain notes); then its category and the ready label. A reach check runs whenever it records an ADR or project-instruction line that spans issues.
