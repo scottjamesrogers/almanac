@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then hand whichever one you pick to align.
 disable-model-invocation: true
 ---
 
@@ -61,13 +61,10 @@ See [HTML-REPORT.md](HTML-REPORT.md) for the full HTML scaffold, diagram pattern
 
 Do NOT propose interfaces yet. After the file is written, ask the user: "Which of these would you like to explore?"
 
-### 3. Grilling loop
+### 3. Hand over to `align`
 
-Once the user picks a candidate, load the `grilling` and `domain-modeling` skills. Walk the decision tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
+Once the user picks a candidate, open or name an issue for it, with its card as context: use the issue the user names; if there is none, ask before opening one. Then hand it to the `align` skill, which is user-invoked: tell the user to run it on that issue. Aligning it settles the constraints, the shape of the deepened module, what sits behind the seam and what tests survive.
 
-Side effects happen inline as decisions crystallize: add each glossary term and ADR to the issue body. Use the issue the user names; if there is none, ask before opening one.
+Done when the user has the issue to run `align` on.
 
-- **Naming a deepened module after a concept not in `GLOSSARY.md`?** Add the term to the issue.
-- **Sharpening a fuzzy term during the conversation?** Update the entry in the issue right there.
-- **User rejects the candidate with a load-bearing reason?** Offer an ADR, framed as: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Only offer when the reason would actually be needed by a future explorer to avoid re-suggesting the same thing; skip ephemeral reasons ("not worth it right now") and self-evident ones. If the user accepts, ask to open an issue of its own that carries just the ADR, rather than recording it in the issue the user named: labelled `ready-for-agent`, with a brief whose acceptance criteria are writing the ADR. Implementing it writes the ADR.
-- **Want to explore alternative interfaces for the deepened module?** Load the `codebase-design` skill and use its design-it-twice parallel sub-agent pattern.
+**User rejects a candidate with a load-bearing reason?** Offer an ADR, framed as: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Only offer when the reason would actually be needed by a future explorer to avoid re-suggesting the same thing; skip ephemeral reasons ("not worth it right now") and self-evident ones. If the user accepts, ask to open an issue of its own that carries just the ADR, rather than recording it in the issue the user named: the follow-up that carries only records, as `issue-tracker` describes. Implementing it writes the ADR.

@@ -1,5 +1,5 @@
 interface:
   display_name: "Triage"
-  short_description: "Move issues through triage roles"
+  short_description: "Review the backlog and say what to align next"
 policy:
   allow_implicit_invocation: false
