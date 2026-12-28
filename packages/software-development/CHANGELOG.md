@@ -3,7 +3,7 @@
 ## 5.3.0
 
 - `code-review`'s Spec sub-agent distinguishes findings that must be fixed from judgement calls (points that are optional or a matter of taste), as its Standards sub-agent already does.
-- `implement` reviews again only after fixing a material finding, one its reviewer doesn't call a judgement call, or a defect in agreed wording. Fixing judgement calls alone starts no new pass. It still fixes and commits every finding it agrees with, runs at most three passes on the whole diff in fresh sub-agents, and fixes what the third finds too.
+- `implement` reviews again only after fixing a material finding (one its reviewer doesn't call a judgement call) or a defect in agreed wording, even one its reviewer called a judgement call. Fixing judgement calls alone starts no new pass. It still fixes and commits every finding it agrees with, runs at most three passes on the whole diff in fresh sub-agents, and fixes what the third finds too.
 - `implement` lists in the pull request's body each declined finding with its reason, and each fix made after the last pass, which no pass reviewed, in place of the findings left after the third pass. Corrections to agreed wording and possible defects are listed as before.
 - The package's glossary defines **Material finding**.
 
