@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.1.2
+
+- The package has a README: what it's for and whether it fits a project, the user-invoked skills and when to start each, where its states are defined, and how to replace `issue-tracker` for another tracker. No skill changed.
+
 ## 5.1.1
 
 - `domain-modeling`'s ADR template gives no sentence count, which was read as a cap. It asks for what was decided and why, short enough to read at a glance.

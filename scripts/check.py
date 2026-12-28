@@ -338,6 +338,34 @@ def check_frontmatter(root, files, results):
             folder = segments(path)[-2]
             if data.get("name") != folder:
                 results.fail(path, f"name {data.get('name')!r} doesn't match its folder {folder!r}")
+            if not isinstance(data.get("disable-model-invocation", False), bool):
+                results.fail(path, "disable-model-invocation isn't true or false")
+
+
+def check_readmes(root, files, results):
+    """Fail when a package's README doesn't name, in backticks, each of the
+    package's user-invoked skills."""
+    readmes = {}
+    for path in files:
+        parts = segments(path)
+        if parts[0] == "packages" and len(parts) == 3 and parts[2] == "README.md":
+            try:
+                readmes[parts[1]] = (path, read_text(root / path))
+            except UnicodeDecodeError as error:
+                results.fail(path, f"isn't UTF-8: {one_line(error)}")
+    for path in files:
+        parts = segments(path)
+        if parts[0] != "packages" or not is_skill(path) or parts[1] not in readmes:
+            continue
+        try:
+            data, _ = frontmatter(root, path)
+        except (FrontmatterError, UnicodeDecodeError):
+            continue  # The frontmatter check reports it.
+        if not isinstance(data, dict) or data.get("disable-model-invocation") is not True:
+            continue
+        readme, text = readmes[parts[1]]
+        if f"`{parts[-2]}`" not in text:
+            results.fail(readme, f"doesn't name the user-invoked skill `{parts[-2]}` in backticks")
 
 
 def main(argv=None):
@@ -351,6 +379,7 @@ def main(argv=None):
     check_budget(args.root, files, results)
     check_packages(args.root, files, results)
     check_frontmatter(args.root, files, results)
+    check_readmes(args.root, files, results)
     heading = "Always-on budget (estimated tokens: characters / 4, rounded up)"
     print(f"{heading}:")
     for line in results.report:
