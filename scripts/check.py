@@ -189,8 +189,10 @@ def is_skill(path):
     return segments(path)[-1] == "SKILL.md"
 
 
-def resolve(root, ref):
-    """The name of the package in this checkout that a dependency entry names, or None."""
+def resolve(ref, packages):
+    """The name of the package in this checkout that a dependency entry names,
+    or None. `packages` holds the names of the packages with files the checks
+    consider, so a stale or untracked folder doesn't resolve."""
     if isinstance(ref, str):
         source = ref.split("#", 1)[0]
         if not source.startswith(REPOSITORY + "/"):
@@ -205,7 +207,7 @@ def resolve(root, ref):
     parts = segments(path)
     if len(parts) != 2 or parts[0] != "packages" or parts[1] in (".", ".."):
         return None
-    return parts[1] if (root / "packages" / parts[1]).is_dir() else None
+    return parts[1] if parts[1] in packages else None
 
 
 def format_ref(ref):
@@ -232,6 +234,8 @@ def check_budget(root, files, results):
         package = instruction_package(path)
         if package:
             sources.setdefault(package, []).append(path)
+    in_checkout = {segments(path)[1] for path in files
+                   if segments(path)[0] == "packages" and len(segments(path)) > 2}
     for manifest in filter(is_profile, files):
         name = segments(manifest)[1]
         try:
@@ -250,7 +254,7 @@ def check_budget(root, files, results):
             continue
         packages = set()
         for ref in entries:
-            package = resolve(root, ref)
+            package = resolve(ref, in_checkout)
             if package is None:
                 results.fail(manifest, f"unresolved package reference {format_ref(ref)}: "
                                        f"the budget counts only packages in this checkout")

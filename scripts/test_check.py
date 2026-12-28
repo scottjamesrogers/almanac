@@ -184,6 +184,21 @@ class PackageReferences(CheckTestCase):
             "profiles/p/apm.yml", "unresolved package reference", f"{PACKAGES}/gone#1.0.x",
         )
 
+    def test_a_package_folder_with_no_files_the_checks_consider_fails(self):
+        repo = self.repo(base(**{
+            "profiles/p/apm.yml": profile(f"{PACKAGES}/core", f"{PACKAGES}/ghost"),
+            ".gitignore": "packages/stale/\n",
+            "packages/stale/apm.yml": "name: stale\n",
+        }))
+        (repo.root / "packages" / "ghost").mkdir()
+        code, out = repo.check()
+        self.assertNotEqual(code, 0, out)
+        self.assertIn(f"unresolved package reference {PACKAGES}/ghost", out)
+        repo.write({"profiles/p/apm.yml": profile(f"{PACKAGES}/core", f"{PACKAGES}/stale")})
+        code, out = repo.check()
+        self.assertNotEqual(code, 0, out)
+        self.assertIn(f"unresolved package reference {PACKAGES}/stale", out)
+
     def test_a_package_listed_twice_is_counted_once(self):
         out = self.assertPasses(base(**{"profiles/p/apm.yml": profile(
             f"{PACKAGES}/core", f"{PACKAGES}/core#2.0.x")}))
