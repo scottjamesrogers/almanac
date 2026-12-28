@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.0.1
+
+- `PROVENANCE.md` says what each kind of skill is, adapted, composed or own, before what moving the pin involves for it, and that `diagnosing-bugs` and `pr` are adapted with no edits.
+
 ## 5.0.0
 
 - `implement` takes a ready issue or a pull request, in place of a spec or tickets. Given an issue whose linked pull request is open, it works on that pull request and never opens a second branch.
