@@ -9,8 +9,8 @@
 
 Each skill below is one of three kinds (ADR 0005), and its kind says what moving the pin involves:
 
-- **Adapted:** taken from one upstream skill and keeping its shape (its name, purpose and steps in order), with any edits listed under *Edits from upstream*. Review its upstream diff and reapply its edits.
-- **Composed:** built in almanac's own shape from parts of one or more upstream skills, keeping their wording where it still fits, with its sources listed under *Composed skills*. Review the upstream diff of every source it lists, and carry over or decline each refinement to a part it took, noting each declined one in this file.
+- **Adapted:** taken from one upstream skill and keeping its shape (its name, purpose and steps in order), with any edits listed under _Edits from upstream_. Review its upstream diff and reapply its edits.
+- **Composed:** built in almanac's own shape from parts of one or more upstream skills, keeping their wording where it still fits, with its sources listed under _Composed skills_. Review the upstream diff of every source it lists, and carry over or decline each refinement to a part it took, noting each declined one in this file.
 - **Own:** no upstream source, so nothing to review.
 
 ## Skills
