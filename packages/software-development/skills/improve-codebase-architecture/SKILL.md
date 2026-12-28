@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then hand whichever one you pick to align.
+description: Scan a codebase for deepening opportunities, present a shortlist in chat, then hand whichever one you pick to align.
 disable-model-invocation: true
 ---
 
@@ -15,14 +15,14 @@ This command is _informed_ by the project's domain model and built on a shared d
 
 ## Process
 
-This is aligning: write nothing to the repository or its working copy, and record on the project's issue tracker (load the `issue-tracker` skill for what that allows). Find facts within that boundary, and hold any sub-agent that finds them to it; a fact that needs new code is a spike.
+This is aligning: write nothing to the repository or its working copy. Use the project's issue tracker for any records (load the `issue-tracker` skill for what that allows). Find facts within that boundary, and hold any sub-agent that finds them to it; a fact that needs new code is a spike.
 
 ### 1. Explore
 
 **Scope before you scan: YAGNI.** Deepening a module pays off by making future changes to it easier, so put extra weight on the parts of the codebase that have recently changed. Decide *where* to look before you look:
 
 - If the user named a direction (a module, a subsystem, a pain point), take it, and skip the inference below.
-- Otherwise, walk back a good stretch of the commit history (`git log --oneline`) to find the codebase's hot spots, the files and areas that keep coming up, and let those paths pull your attention first. If the changes are scattered with no clear hot spot, widen the net.
+- Otherwise, walk back a good stretch of the commit history (`git log --oneline --name-only`) to find the codebase's hot spots, the files and areas that keep coming up, and let those paths pull your attention first without ruling out quieter areas. If the changes are scattered with no clear hot spot, widen the net.
 
 Read the project's domain glossary (`GLOSSARY.md`) and any ADRs in the area you're touching first, including those recorded in open issues on the project's issue tracker (load the `issue-tracker` skill) that haven't reached the repository yet.
 
@@ -34,36 +34,31 @@ Then spawn a sub-agent with a fresh context window to walk the codebase, or walk
 - Where do tightly-coupled modules leak across their seams?
 - Which parts of the codebase are untested, or hard to test through their current interface?
 
-Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it? A "yes, concentrates" is the signal you want.
+Apply `codebase-design`'s **deletion test** to anything you suspect is shallow: Imagine deleting the module. If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.
 
-### 2. Present candidates as an HTML report
+### 2. Present candidates in chat
 
-Write a self-contained HTML file to the OS temp directory so nothing lands in the repo. Resolve the temp dir from `$TMPDIR`, falling back to `/tmp` (or `%TEMP%` on Windows), and write to `<tmpdir>/architecture-review-<timestamp>.html` so each run gets a fresh file. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path.
+Present the shortlist directly in chat as Markdown. Do not create a separate report file, launch a browser, or require a report-specific renderer or CDN asset. Add a small plain-text sketch only if it helps.
 
-The report uses **Tailwind via CDN** for layout and styling, and **Mermaid via CDN** for diagrams where a graph/flow/sequence reliably communicates the structure. Mix Mermaid with hand-crafted CSS/SVG visuals: use Mermaid when relationships are graph-shaped (call graphs, dependencies, sequences), and hand-built divs/SVG when you want something more editorial (mass diagrams, cross-sections, collapse animations). Each candidate gets a **before/after visualisation**. Be visual.
-
-For each candidate, render a card with:
+For each candidate, list:
 
 - **Files**: which files/modules are involved
 - **Problem**: why the current architecture is causing friction
-- **Solution**: plain English description of what would change
-- **Benefits**: explained in terms of locality and leverage, and how tests would improve
-- **Before / After diagram**: side-by-side, custom-drawn, illustrating the shallowness and the deepening
-- **Recommendation strength**: one of `Strong`, `Worth exploring`, `Speculative`, rendered as a badge
+- **Solution**: plain English description of what would change, leaving interface design to `align`
+- **Benefits**: expected gains in locality, leverage or testing
+- **Recommendation strength**: one of `Strong`, `Worth exploring`, `Speculative`
 
-End the report with a **Top recommendation** section: which candidate you'd tackle first and why.
+If there are candidates, end with a **Top recommendation**: which one you'd tackle first and why.
 
 **Use GLOSSARY.md vocabulary for the domain, and the `codebase-design` skill's vocabulary for the architecture.** If `GLOSSARY.md` defines "Order," talk about "the Order intake module," not "the FooBarHandler," and not "the Order service."
 
-**ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it clearly in the card (e.g. a warning callout: _"contradicts ADR-0007, but worth reopening because…"_). Don't list every theoretical refactor an ADR forbids.
+**ADR conflicts**: if a candidate contradicts an existing or proposed ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Flag the conflict in the candidate's entry and explain why it's worth revisiting. Don't list every theoretical refactor an ADR forbids.
 
-See [HTML-REPORT.md](HTML-REPORT.md) for the full HTML scaffold, diagram patterns, and styling guidance.
-
-Do NOT propose interfaces yet. After the file is written, ask the user: "Which of these would you like to explore?"
+If the shortlist is empty, say so. Otherwise, ask the user: "Which of these would you like to explore?"
 
 ### 3. Hand over to `align`
 
-Once the user picks a candidate, open or name an issue for it, with its card as context: use the issue the user names; if there is none, ask before opening one. Then hand it to the `align` skill, which is user-invoked: tell the user to run it on that issue. Aligning it settles the constraints, the shape of the deepened module, what sits behind the seam and what tests survive.
+Once the user picks a candidate, open or name an issue for it, with its shortlist entry as context: use the issue the user names; if there is none, ask before opening one. Then hand it to the `align` skill, which is user-invoked: tell the user to run it on that issue. Aligning it settles the constraints, the shape of the deepened module, what sits behind the seam and what tests survive.
 
 Done when the user has the issue to run `align` on.
 
