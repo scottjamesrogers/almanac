@@ -15,7 +15,7 @@ import unittest
 from pathlib import Path
 
 CHECK = Path(__file__).with_name("check.py")
-REF = "scottjamesrogers/almanac/packages"
+PACKAGES = "scottjamesrogers/almanac/packages"
 
 
 def instruction(chars, description="An instruction", extra=""):
@@ -71,7 +71,7 @@ class Repo:
 def base(**overrides):
     """A valid repository: one profile, one package with one instruction."""
     files = {
-        "profiles/p/apm.yml": profile(f"{REF}/core#2.0.x"),
+        "profiles/p/apm.yml": profile(f"{PACKAGES}/core#2.0.x"),
         "packages/core/apm.yml": "name: core\nversion: 0.0.0\n",
         "packages/core/.apm/instructions/a.instructions.md": instruction(400),
     }
@@ -124,7 +124,7 @@ class AlwaysOnBudget(CheckTestCase):
     def test_a_second_package_counts_towards_the_budget(self):
         self.assertFails(
             base(**{
-                "profiles/p/apm.yml": profile(f"{REF}/core#2.0.x", f"{REF}/extra#1.0.x"),
+                "profiles/p/apm.yml": profile(f"{PACKAGES}/core#2.0.x", f"{PACKAGES}/extra#1.0.x"),
                 "packages/core/.apm/instructions/a.instructions.md": instruction(1000),
                 "packages/extra/.apm/instructions/b.instructions.md": instruction(1001),
             }),
@@ -134,7 +134,7 @@ class AlwaysOnBudget(CheckTestCase):
     def test_each_profile_is_counted_on_its_own(self):
         out = self.assertPasses(
             base(**{
-                "profiles/q/apm.yml": profile(f"{REF}/extra"),
+                "profiles/q/apm.yml": profile(f"{PACKAGES}/extra"),
                 "packages/extra/.apm/instructions/b.instructions.md": instruction(1999),
             })
         )
@@ -144,7 +144,7 @@ class AlwaysOnBudget(CheckTestCase):
 
 class PackageReferences(CheckTestCase):
     def test_a_reference_without_a_ref_resolves(self):
-        out = self.assertPasses(base(**{"profiles/p/apm.yml": profile(f"{REF}/core")}))
+        out = self.assertPasses(base(**{"profiles/p/apm.yml": profile(f"{PACKAGES}/core")}))
         self.assertIn("p: 100 estimated tokens", out)
 
     def test_an_object_form_reference_resolves(self):
@@ -166,7 +166,7 @@ class PackageReferences(CheckTestCase):
 
     def test_a_third_party_reference_fails(self):
         self.assertFails(
-            base(**{"profiles/p/apm.yml": profile(f"{REF}/core", "someone/tools#1.0.x")}),
+            base(**{"profiles/p/apm.yml": profile(f"{PACKAGES}/core", "someone/tools#1.0.x")}),
             "profiles/p/apm.yml", "unresolved package reference", "someone/tools#1.0.x",
         )
 
@@ -180,15 +180,34 @@ class PackageReferences(CheckTestCase):
 
     def test_a_missing_package_folder_fails(self):
         self.assertFails(
-            base(**{"profiles/p/apm.yml": profile(f"{REF}/core", f"{REF}/gone#1.0.x")}),
-            "profiles/p/apm.yml", "unresolved package reference", f"{REF}/gone#1.0.x",
+            base(**{"profiles/p/apm.yml": profile(f"{PACKAGES}/core", f"{PACKAGES}/gone#1.0.x")}),
+            "profiles/p/apm.yml", "unresolved package reference", f"{PACKAGES}/gone#1.0.x",
         )
+
+    def test_a_package_listed_twice_is_counted_once(self):
+        out = self.assertPasses(base(**{"profiles/p/apm.yml": profile(
+            f"{PACKAGES}/core", f"{PACKAGES}/core#2.0.x")}))
+        self.assertIn("p: 100 estimated tokens", out)
+
+    def test_an_ignored_instruction_is_not_counted(self):
+        out = self.assertPasses(base(**{
+            ".gitignore": "packages/core/.apm/instructions/local.instructions.md\n",
+            "packages/core/.apm/instructions/local.instructions.md": instruction(4000),
+        }))
+        self.assertIn("p: 100 estimated tokens", out)
+
+    def test_dependencies_that_are_not_a_list_fail_once(self):
+        out = self.assertFails(
+            base(**{"profiles/p/apm.yml": "name: p\ndependencies:\n  apm: scottjamesrogers\n"}),
+            "1 problem(s) found", "profiles/p/apm.yml", "dependencies.apm isn't a list",
+        )
+        self.assertNotIn("unresolved", out)
 
     def test_a_package_that_depends_on_a_package_fails(self):
         self.assertFails(
             base(**{
                 "packages/core/apm.yml":
-                    f"name: core\nversion: 0.0.0\ndependencies:\n  apm:\n    - {REF}/extra\n",
+                    f"name: core\nversion: 0.0.0\ndependencies:\n  apm:\n    - {PACKAGES}/extra\n",
             }),
             "packages/core/apm.yml", "a package can't depend on another package (ADR 0004)",
         )
@@ -356,7 +375,7 @@ class Reporting(CheckTestCase):
             base(**{
                 "packages/core/.apm/instructions/a.instructions.md": instruction(2001),
                 SKILL: skill("grill"),
-                "profiles/p/apm.yml": profile(f"{REF}/core", "someone/tools"),
+                "profiles/p/apm.yml": profile(f"{PACKAGES}/core", "someone/tools"),
                 "apm.yml": "name: [unclosed\n",
             }),
             "4 problem(s) found",
