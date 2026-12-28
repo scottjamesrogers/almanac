@@ -20,6 +20,10 @@ _Avoid_: Probe, prototype, proof of concept
 The body of an issue once **Alignment** has agreed it: what the issue will deliver, its acceptance criteria and what's out of scope, with its Domain notes. It's the one statement of the work; comments hold the history.
 _Avoid_: Spec, agent brief, ticket description
 
+**Agreed wording**:
+Text a **Brief** gives word for word, to be written as it stands, such as an entry in its Domain notes or a passage its Decision or Acceptance quotes.
+_Avoid_: Agreed text, fixed text, exact text, locked text
+
 **Implementation approach**:
 The overall way an issue will be implemented, recorded on the **Issue tracker** at a grain the user can decide on, with its trade-offs, cost, reversibility and any departure from what was agreed. Two or three may be offered.
 _Avoid_: Approach (alone), design proposal, design digest, technical spec, implementation plan

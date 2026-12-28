@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.2.0
+
+- `domain-modeling` checks each record as it's drafted, and any agreed wording (the text an issue's brief gives word for word), against six labelled defect tests. Wording has a defect if it states something untrue of the repository; contradicts the glossary or another record; uses a domain term the glossary or repository doesn't define, or defines differently; breaks its record's format; doesn't parse, or can be read two ways; or breaks a convention the text around it follows. Length is a defect only where a format sets a count.
+- `implement` fixes a review finding on agreed wording when it's a defect, comments on the issue with the old text, the new text and the test it fails, and lists it in the pull request's body under "Corrections to agreed wording". It declines any other finding on agreed wording, listing one it can't tell is a defect under "Possible defects" rather than with the declined findings. On a pull request, it reports a correction in the body, and in the reply to the review comment that raised it, if one did. It never edits the issue's body. Every pass, and any later run on the pull request, reviews against the brief together with the corrections already recorded. Its confirmation for an issue names the comment.
+- `align`'s adversarial pass also checks each draft of the brief's agreed wording against those tests. The agent fixes each defect, lists it with its old text, new text and test in the approach comment, and doesn't count it as a departure that calls for sign-off: its "Who decides" makes such a fix the agent's to settle. A finding on a draft that isn't a defect is the user's to decide. The step that writes the brief checks its Decision and Acceptance the same way.
+- The package's glossary defines **Agreed wording**, and the README's row for building an issue names the comment.
+
 ## 5.1.2
 
 - The package has a README: what it's for and whether it fits a project, the user-invoked skills and when to start each, where its states are defined, and how to replace `issue-tracker` for another tracker. No skill changed.
