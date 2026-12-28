@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.0.0
+
+- `improve-codebase-architecture` presents its shortlist in chat as Markdown instead of creating and opening an HTML report. It no longer ships the HTML scaffold or requires diagrams. The chosen candidate still goes to `align` through an issue.
+- The architecture scan uses `codebase-design`'s deletion test. Without a named focus, recent changes guide where the scan starts, not what it can consider.
+
 ## 5.3.0
 
 - `code-review`'s Spec sub-agent distinguishes findings that must be fixed from judgement calls (points that are optional or a matter of taste), as its Standards sub-agent already does.
