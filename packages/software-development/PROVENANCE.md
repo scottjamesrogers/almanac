@@ -7,11 +7,11 @@
 - **Licence:** MIT; each skill carries the upstream notice in its own `LICENSE`, so it travels with every installed copy
 - **Additional attribution:** `pr` carries its own `CREDITS.md` and `metadata.credits`, unchanged from upstream
 
-Before moving the pin, treat each skill below by its kind (ADR 0005):
+Each skill below is one of three kinds (ADR 0005), and its kind says what moving the pin involves:
 
-- **Adapted:** review its upstream diff and reapply its edits.
-- **Composed:** review the upstream diff of every source it lists, and carry over or decline each refinement to a part it took, noting each declined one in this file.
-- **Own:** nothing to review; it has no upstream source.
+- **Adapted:** taken from one upstream skill and keeping its shape (its name, purpose and steps in order), with any edits listed under _Edits from upstream_. Review its upstream diff and reapply its edits.
+- **Composed:** built in almanac's own shape from parts of one or more upstream skills, keeping their wording where it still fits, with its sources listed under _Composed skills_. Review the upstream diff of every source it lists, and carry over or decline each refinement to a part it took, noting each declined one in this file.
+- **Own:** no upstream source, so nothing to review.
 
 ## Skills
 
@@ -31,7 +31,7 @@ Before moving the pin, treat each skill below by its kind (ADR 0005):
 | `tdd` | adapted | `skills/engineering/tdd/` |
 | `triage` | composed | `skills/engineering/triage/` |
 
-`diagnosing-bugs`, `pr` and the `agents/openai.yaml` of every adapted skill except `implement` and `improve-codebase-architecture` are unchanged from upstream.
+`diagnosing-bugs` and `pr` are adapted with no edits. Every adapted skill's `agents/openai.yaml` is unchanged from upstream except those of `implement` and `improve-codebase-architecture`.
 
 `issue-tracker` replaces upstream's `setup-matt-pocock-skills` and the per-repository files that skill writes. Its rules for closing a rejection are a trimmed `skills/engineering/triage/OUT-OF-SCOPE.md`, rewritten around the issue tracker; it stays own, so nothing is reviewed for it on a pin move.
 
