@@ -1,0 +1,5 @@
+interface:
+  display_name: "Align"
+  short_description: "Align one issue into a brief an agent can build"
+policy:
+  allow_implicit_invocation: false

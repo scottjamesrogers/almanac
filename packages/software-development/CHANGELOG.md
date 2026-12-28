@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.0.0
+
+- Add `align`, user-invoked, which aligns one issue, a parent included, into a brief. In order: value, asked alone; the environment facts the design depends on; intent and scope with the user; a split into a parent and child slices where the issue holds more than one; an implementation approach, checked by an adversarial pass and put to the user for sign-off only when a fixed list of triggers applies; the issue's body rewritten in place as the brief (Problem, Decision, Acceptance, Out of scope, Domain notes); then its category and the ready label. A reach check runs whenever it records an ADR or project-instruction line that spans issues.
+- `triage` reviews the backlog in place of moving one issue through triage roles. It reads cheaply first, reports the frontier, dependencies, overlap, scope, order, sizing, work in progress and proposed parents, and writes only links, closures and short comments after the user confirms. Given a single issue, it points to `align`. It no longer triages external pull requests, posts triage notes, or writes agent briefs.
+- `issue-tracker` shows an issue's state through the tracker's own features: open with no ready label, `ready-for-agent`, native blocked-by links, linked branches and PRs, and close reasons. It drops the `needs-triage`, `needs-info`, `ready-for-human` and `wontfix` labels, and its section on pull requests.
+- `issue-tracker` records each issue's category, Bug, Feature or Task, as the tracker's native issue type, or a label of the same name. `enhancement` goes.
+- `issue-tracker` reads the tracker cheaply first, and holds the rules for closing a rejection: a few lines opening `Out of scope: <concept>`, earlier rejections found by close reason, and an offer of a negative ADR for a lasting reason.
+- No tracker write carries an AI disclaimer.
+- Remove `grill-with-docs`, `to-spec` and `to-tickets`, and `triage`'s `AGENT-BRIEF.md` and `OUT-OF-SCOPE.md`. Use `align` in their place.
+- `improve-codebase-architecture` hands the chosen candidate to `align` through an issue, in place of grilling it.
+
 ## 3.1.0
 
 - `grilling` lets a skill that loads it say which decisions are the agent's to settle and report, rather than put to the user. Without one, every decision is still the user's.
