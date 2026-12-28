@@ -3,7 +3,7 @@
 ## 3.1.0
 
 - `grilling` lets a skill that loads it say which decisions are the agent's to settle and report, rather than put to the user. Without one, every decision is still the user's.
-- `domain-modeling` offers an ADR for a decision not to do something when it's likely to be proposed again, in place of hard to reverse. A negative ADR uses the ordinary template, titled as what isn't done.
+- `domain-modeling` offers an ADR for a decision not to do something when it's likely to be proposed again, in place of "hard to reverse". A negative ADR uses the ordinary template, titled as what isn't done.
 - `domain-modeling`'s ADR template asks for what was decided and why, names no issues and doesn't recount the evidence, so the ADR stands on its own.
 - `domain-modeling` records a line for the project's instructions as it records glossary terms and ADRs: while aligning, word for word under `### Project instructions` in the issue's Domain notes, with the file and section it goes into; while implementing, in that file. `implement` writes those recorded on the ticket or its spec with the change.
 
