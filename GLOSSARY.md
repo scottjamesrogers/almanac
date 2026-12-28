@@ -36,6 +36,10 @@ _Avoid_: Guardrail (enforced by a **Harness**, not followed by the agent), hard 
 An **Always-on instruction** at user level that a project's own instructions may override.
 _Avoid_: Preference, fallback
 
+**Always-on budget**:
+The most estimated tokens that the **Always-on instructions** a **Profile** installs may hold.
+_Avoid_: Token cap, limit
+
 **Unmanaged context**:
 Context that no **Package** installs, at user level or in a project, such as a skill or instruction file written by hand. An install leaves it alone unless it clashes with a **Package**.
 _Avoid_: Hand-written, local, custom context

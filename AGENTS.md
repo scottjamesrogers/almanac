@@ -9,6 +9,7 @@ The versioned record of the context an AI working environment runs with — inst
 - Number ADRs in one sequence across the repository: a new ADR takes the number after the highest in any `docs/adr/`, and an ADR keeps its number when it moves.
 - An adapted skill stays as close to upstream as possible, and a composed skill keeps upstream's wording where it still fits (ADR 0005). Where upstream text is wrong or incomplete for almanac, edit it there rather than adding text elsewhere that qualifies or contradicts it. Record every edit, each composed skill's sources, and the pinned commit in the package's `PROVENANCE.md`.
 - Admit an always-on instruction only if it passes the test in ADR 0003. Write it without `applyTo`, and mark a user-level one as a floor or default in its heading.
+- Before opening a PR, run `uv run scripts/check.py`, which CI runs on every pull request. The always-on budget is a constant in that script: raise it only in a PR that says why.
 - Edit skills only under `packages/`; `.claude/skills/` and `.agents/skills/` are installed copies, refreshed by `apm install`.
 - This repository is public. Never add work content or private personal details.
 - Keep the README a quick start for people using almanac: link to APM's documentation rather than restating it, and leave out what only someone maintaining almanac needs.
