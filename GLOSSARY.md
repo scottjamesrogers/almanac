@@ -50,7 +50,7 @@ _Avoid_: Local skill, custom skill, unmanaged skill
 
 **Upstream**:
 A repository almanac takes skills from, pinned to one commit for each **Package**.
-_Avoid_: Source repo, origin
+_Avoid_: Source repo, origin, third-party
 
 **Adapted skill**:
 A skill with one **Upstream** source that keeps that skill's shape (its name, purpose and steps in order), with each edit from it recorded.
