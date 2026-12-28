@@ -63,3 +63,7 @@ _Avoid_: Derived skill, fork, remix
 **Own skill**:
 A skill in a **Package** with no **Upstream** source.
 _Avoid_: Original skill, custom skill, project skill
+
+**User-invoked skill**:
+A skill only the user starts, by its name; neither the agent nor another skill can load it.
+_Avoid_: User-started skill, command, slash command, entry point

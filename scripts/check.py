@@ -29,6 +29,9 @@ REPOSITORY = "scottjamesrogers/almanac"
 # Where a package keeps its always-on instruction sources: <package>/.apm/instructions/.
 INSTRUCTIONS_FOLDER = (".apm", "instructions")
 
+# The frontmatter key that makes a skill user-invoked when it's true.
+USER_INVOKED = "disable-model-invocation"
+
 # A frontmatter fence, as APM finds it: a line of three or more hyphens.
 FENCE = re.compile(r"^-{3,}\s*$", re.MULTILINE)
 
@@ -189,6 +192,13 @@ def is_skill(path):
     return segments(path)[-1] == "SKILL.md"
 
 
+def readme_package(path):
+    """The package whose README this is, at the package's root, or None."""
+    parts = segments(path)
+    at_root = len(parts) == 3 and parts[0] == "packages" and parts[2] == "README.md"
+    return parts[1] if at_root else None
+
+
 def resolve(ref, packages):
     """The name of the package in this checkout that a dependency entry names,
     or None. `packages` holds the names of the packages with files the checks
@@ -338,6 +348,36 @@ def check_frontmatter(root, files, results):
             folder = segments(path)[-2]
             if data.get("name") != folder:
                 results.fail(path, f"name {data.get('name')!r} doesn't match its folder {folder!r}")
+            if not isinstance(data.get(USER_INVOKED, False), bool):
+                results.fail(path, f"{USER_INVOKED} isn't true or false")
+
+
+def check_readmes(root, files, results):
+    """Fail when a package's README doesn't name, in backticks, each of the
+    package's user-invoked skills."""
+    readmes = {}
+    for path in files:
+        package = readme_package(path)
+        if package is None:
+            continue
+        try:
+            readmes[package] = (path, read_text(root / path))
+        except UnicodeDecodeError as error:
+            results.fail(path, f"isn't UTF-8: {one_line(error)}")
+    for path in files:
+        parts = segments(path)
+        if parts[0] != "packages" or not is_skill(path) or parts[1] not in readmes:
+            continue
+        try:
+            data, _ = frontmatter(root, path)
+        except (FrontmatterError, UnicodeDecodeError):
+            continue  # The frontmatter check reports it.
+        if not isinstance(data, dict) or data.get(USER_INVOKED) is not True:
+            continue
+        name = parts[-2]
+        readme, text = readmes[parts[1]]
+        if f"`{name}`" not in text:
+            results.fail(readme, f"doesn't name the user-invoked skill `{name}` in backticks")
 
 
 def main(argv=None):
@@ -351,6 +391,7 @@ def main(argv=None):
     check_budget(args.root, files, results)
     check_packages(args.root, files, results)
     check_frontmatter(args.root, files, results)
+    check_readmes(args.root, files, results)
     heading = "Always-on budget (estimated tokens: characters / 4, rounded up)"
     print(f"{heading}:")
     for line in results.report:

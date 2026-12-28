@@ -32,8 +32,12 @@ def profile(*refs):
     return f"name: p\nversion: 0.0.0\ndependencies:\n  apm:\n{lines}"
 
 
-def skill(name, description="Does a thing."):
-    return f"---\nname: {name}\ndescription: {description}\n---\n\n# {name}\n"
+def skill(name, description="Does a thing.", extra=""):
+    return f"---\nname: {name}\ndescription: {description}\n{extra}---\n\n# {name}\n"
+
+
+def user_invoked(name):
+    return skill(name, extra="disable-model-invocation: true\n")
 
 
 class Repo:
@@ -362,6 +366,12 @@ class Frontmatter(CheckTestCase):
             SKILL, "name None doesn't match its folder 'grilling'",
         )
 
+    def test_a_disable_model_invocation_that_is_not_a_boolean_fails(self):
+        self.assertFails(
+            base(**{SKILL: skill("grilling", extra="disable-model-invocation: \"true\"\n")}),
+            SKILL, "disable-model-invocation isn't true or false",
+        )
+
     def test_a_bom_and_crlf_change_neither_the_result_nor_the_count(self):
         text = instruction(2000)
         windows = "\ufeff" + text.replace("\n", "\r\n")
@@ -413,6 +423,65 @@ class NoApplyTo(CheckTestCase):
             INSTRUCTION: "---\ndescription: About scoping.\n---\n\n"
                          "Don't use applyTo.\n\n```md\n---\napplyTo: '**'\n---\n```\n",
         }))
+
+
+README = "packages/dev/README.md"
+
+
+class PackageReadme(CheckTestCase):
+    def test_a_user_invoked_skill_the_readme_does_not_name_fails(self):
+        self.assertFails(
+            base(**{
+                README: "# dev\n\nRun `align`.\n",
+                "packages/dev/skills/align/SKILL.md": user_invoked("align"),
+                "packages/dev/skills/land/SKILL.md": user_invoked("land"),
+            }),
+            README, "doesn't name the user-invoked skill `land`",
+        )
+
+    def test_a_readme_naming_every_user_invoked_skill_passes(self):
+        self.assertPasses(base(**{
+            README: "# dev\n\n| Run |\n|---|\n| `align` |\n| `land` |\n",
+            "packages/dev/skills/align/SKILL.md": user_invoked("align"),
+            "packages/dev/skills/land/SKILL.md": user_invoked("land"),
+        }))
+
+    def test_a_model_invoked_skill_needs_no_mention(self):
+        self.assertPasses(base(**{
+            README: "# dev\n\nRun `align`.\n",
+            "packages/dev/skills/align/SKILL.md": user_invoked("align"),
+            "packages/dev/skills/tdd/SKILL.md": skill("tdd"),
+        }))
+
+    def test_a_package_with_no_readme_is_not_checked(self):
+        self.assertPasses(base(**{"packages/dev/skills/land/SKILL.md": user_invoked("land")}))
+
+    def test_a_readme_in_a_package_with_no_skills_passes(self):
+        self.assertPasses(base(**{"packages/core/README.md": "# core\n"}))
+
+    def test_a_readme_below_the_package_root_is_not_checked(self):
+        self.assertPasses(base(**{
+            "packages/dev/docs/README.md": "# Notes\n",
+            "packages/dev/skills/land/SKILL.md": user_invoked("land"),
+        }))
+
+    def test_a_bare_word_in_prose_does_not_count(self):
+        self.assertFails(
+            base(**{
+                README: "# dev\n\nOnce reviewed, land it.\n",
+                "packages/dev/skills/land/SKILL.md": user_invoked("land"),
+            }),
+            README, "doesn't name the user-invoked skill `land`",
+        )
+
+    def test_a_readme_that_is_not_utf8_fails(self):
+        self.assertFails(
+            base(**{
+                README: b"# dev\n\nRun `land`. \xff\n",
+                "packages/dev/skills/land/SKILL.md": user_invoked("land"),
+            }),
+            README, "isn't UTF-8",
+        )
 
 
 class Reporting(CheckTestCase):
