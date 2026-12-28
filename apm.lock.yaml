@@ -10,9 +10,9 @@ dependencies:
 - repo_url: scottjamesrogers/almanac
   name: almanac
   host: github.com
-  resolved_commit: 02b1bb3926c64b89c0b0c813fda7696a59a9c7e7
-  resolved_ref: software-development-v5.1.1
-  version: 5.1.1
+  resolved_commit: d79b8d2f9a20f8c90ef0b572f0a45f88a366df5f
+  resolved_ref: software-development-v5.1.2
+  version: 5.1.2
   virtual_path: packages/software-development
   is_virtual: true
   package_type: skill_bundle
@@ -236,10 +236,10 @@ dependencies:
     .claude/skills/triage/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
     .claude/skills/triage/SKILL.md: sha256:b825f9604c747deb03a31253e010d117f723c43074cf73c40f5fa73165c4ad12
     .claude/skills/triage/agents/openai.yaml: sha256:91038181cb4929aa7612c806f4d2123d89dbef4ac37f811b8a5a9be4412b42aa
-  content_hash: sha256:fc9b20be1f2ebf4c98742bd82e7d2f33a54eed9dc06616967712d96d95462261
+  content_hash: sha256:8e6655ccfba1db01750ec0972b0181106be7347660aea3bb09abf1ff73cb6cfc
   constraint: 5.1.x
-  resolved_tag: software-development-v5.1.1
-  resolved_at: '2026-12-28T16:13:28+00:00'
+  resolved_tag: software-development-v5.1.2
+  resolved_at: '2026-12-28T17:17:22+00:00'
   carried_licenses:
   - path: LICENSE
     source: LICENSE
