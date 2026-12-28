@@ -1,6 +1,6 @@
 # almanac
 
-almanac packages instructions and skills for AI coding harnesses. You install them with [APM](https://microsoft.github.io/apm/), either for every session on a machine or for one project. Skills from other repositories are read, edited where needed and pinned here before they ship, so none reaches you unread (see [agent skill cognitive surrender](https://www.thoughtworks.com/en-gb/radar/techniques/agent-skill-cognitive-surrender)).
+almanac packages instructions and skills for AI coding harnesses. You install them with [APM](https://microsoft.github.io/apm/), either for every session on a machine or for one project. Skills taken from upstream are read, edited where needed and pinned here before they ship, so none reaches you unread (see [agent skill cognitive surrender](https://www.thoughtworks.com/en-gb/radar/techniques/agent-skill-cognitive-surrender)).
 
 ## Packages
 
