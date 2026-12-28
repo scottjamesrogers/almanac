@@ -3,7 +3,8 @@
 ## Upstream
 
 - **Repository:** <https://github.com/mattpocock/skills>
-- **Commit:** `8497ce434abe59d36dc159ef47d46b4f84912c4f` (12 December 2026)
+- **Commit:** `a4351dd7ce7ab86cc94a183efb05abaccbae2470` (27 December 2026)
+- **Release:** after upstream's `v1.3.2`, the latest release at the pin
 - **Licence:** MIT; each skill carries the upstream notice in its own `LICENSE`, so it travels with every installed copy
 - **Additional attribution:** `pr` carries its own `CREDITS.md` and `metadata.credits`, unchanged from upstream
 

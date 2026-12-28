@@ -35,7 +35,7 @@ For a Bug, load the `diagnosing-bugs` skill. For a PR, the work is each of its r
 
 Write to the repository, with the change, any glossary terms, ADRs and project-instruction lines recorded on the issue that aren't there yet, where and in the formats `domain-modeling` gives.
 
-Load the `tdd` skill where possible, at pre-agreed seams.
+Before you change behaviour, load the `tdd` skill.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
