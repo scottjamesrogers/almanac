@@ -76,7 +76,7 @@ Check each record as you draft it, and any agreed wording (the text an issue's b
 5. doesn't parse, or can be read two ways;
 6. breaks a convention the text around it follows.
 
-Length is a defect only where the record's format sets a count, such as a glossary definition's "One or two sentences max". A finding that fails no test reopens a choice already made, or is taste: it isn't a defect. Fix a defect in a draft as you record it.
+Length is a defect only where the record's format sets a count, such as a glossary definition's "One or two sentences max". A finding that fails no test isn't a defect: it's a choice, already made or still open, or taste. Fix a defect in a draft as you record it.
 
 ### Record terms inline
 

@@ -43,9 +43,9 @@ Once done, commit your work to the branch.
 
 ## 4. Review loop
 
-Load the `code-review` skill to review the changes since the base branch, with the issue as the spec, or for a PR that closes none, its body and review comments. Run both axes in sub-agents, each with a fresh context on every pass. Fix and commit every finding you agree with, then review again. Stop when a pass finds nothing more to fix, or after three passes.
+Load the `code-review` skill to review the changes since the base branch, with the issue as the spec, or for a PR that closes none, its body and review comments. An issue's spec is its brief together with the corrections to its agreed wording already recorded on the issue and in the PR body, on every pass and on any later run on the PR. Run both axes in sub-agents, each with a fresh context on every pass. Fix and commit every finding you agree with, except on agreed wording, then review again. Stop when a pass finds nothing more to fix, or after three passes.
 
-Load the `domain-modeling` skill, and sort each finding on the issue's agreed wording, the text its brief gives word for word, by its defect tests. Fix and commit a defect, and comment on the issue with the old text, the new text and the test it fails; never edit the issue's body. Decline any other finding on agreed wording, since it reopens a choice made in alignment or is taste. Decline one you can't place too, and note it as a possible defect. On every pass, and on any later run on the PR, the spec is the brief together with the corrections already recorded on the issue and in the PR body.
+Agreed wording is the text the issue's brief gives word for word. Load the `domain-modeling` skill and sort each finding on it by its defect tests. Fix and commit a defect, and comment on the issue with the old text, the new text and the test it fails; never edit the issue's body. Decline any other finding on agreed wording, since it reopens a choice made in alignment or is taste. If you can't tell whether a finding is a defect, decline it and note it as a possible defect.
 
 Note each finding you decline with its reason, and each left after the third pass. Without sub-agents, review inline, and say so in the PR body.
 
